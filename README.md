@@ -231,6 +231,23 @@ Files in `data/` and `site/` remain on your computer. Airflow metadata and logs
 persist in the `airflow-home` Docker volume. Adding `-v` to the shutdown command
 deletes that volume.
 
+### Airflow UI does not load after restarting Docker Compose
+
+If [localhost:8080](http://localhost:8080) does not load after `docker compose down` followed by `docker compose up`, check the Airflow logs:
+
+```bash
+docker compose --profile airflow logs --tail=100 airflow
+```
+
+If the logs report an existing `airflow-webserver.pid` file, remove the stale PID file and restart Airflow:
+
+```bash
+docker compose --profile airflow exec airflow rm -f /opt/airflow/airflow-webserver.pid
+docker compose --profile airflow restart airflow
+```
+
+Once Airflow starts, reload [localhost:8080](http://localhost:8080). This preserves the Airflow volume and its run history.
+
 ---
 
 ## Data sources
