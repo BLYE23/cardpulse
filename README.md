@@ -312,6 +312,15 @@ snapshot wins over the archives, and the archives win over TCGdex.
 snapshot is never half-loaded. Run `python pipeline/load_db.py --rebuild` once after
 pulling a schema change, because existing tables keep their old definition.
 
+**Upgrading an existing `data/` folder** (one that was created before the daily backfill):
+
+1. The next pipeline run collects the reference data again, because `data/history_daily.json`
+   is missing. Cached API responses and archives are reused, so only the daily archives are
+   downloaded.
+2. The database schema changed (new source `tcgcsv_archive_daily`), so rebuild the database
+   once: `python pipeline/load_db.py --rebuild`, or with Docker
+   `docker compose build pipeline` then `docker compose run --rm pipeline python pipeline/load_db.py --rebuild`.
+
 ---
 
 ## Known limitations

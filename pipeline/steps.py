@@ -18,7 +18,7 @@ class Step:
 def reference_ready() -> bool:
     return os.environ.get("CARDPULSE_FORCE_COLLECT") != "1" and all(
         (config.DATA_DIR / name).is_file()
-        for name in ("tcgdex.json", "pokeapi.json", "history.json")
+        for name in ("tcgdex.json", "pokeapi.json", "history.json", "history_daily.json")
     )
 
 
