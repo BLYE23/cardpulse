@@ -1,0 +1,404 @@
+dex_id,species,generation_num,type_primary,type_secondary,dual_type,height_m,weight_kg,base_stat_total,base_experience,is_legendary,is_mythical,is_baby,capture_rate,base_happiness,color,shape,habitat,egg_groups,evolves_from,family_id,family_base,chain_stage,chain_size,fully_evolved,evo_class,starter,mega_capable,eeveelution,superstar_core
+1,bulbasaur,1,grass,poison,True,0.7,6.9,318,64,False,False,False,45,70,green,quadruped,grassland,monster|plant,,1,bulbasaur,0,3,False,unevolved,True,False,False,False
+2,ivysaur,1,grass,poison,True,1.0,13.0,405,142,False,False,False,45,70,green,quadruped,grassland,monster|plant,bulbasaur,1,bulbasaur,1,3,False,intermediate,True,False,False,False
+3,venusaur,1,grass,poison,True,2.0,100.0,525,236,False,False,False,45,70,green,quadruped,grassland,monster|plant,ivysaur,1,bulbasaur,2,3,True,fully evolved,True,True,False,False
+4,charmander,1,fire,,False,0.6,8.5,309,62,False,False,False,45,70,red,upright,mountain,monster|dragon,,2,charmander,0,3,False,unevolved,True,False,False,False
+5,charmeleon,1,fire,,False,1.1,19.0,405,142,False,False,False,45,70,red,upright,mountain,monster|dragon,charmander,2,charmander,1,3,False,intermediate,True,False,False,False
+6,charizard,1,fire,flying,True,1.7,90.5,534,240,False,False,False,45,70,red,upright,mountain,monster|dragon,charmeleon,2,charmander,2,3,True,fully evolved,True,True,False,True
+7,squirtle,1,water,,False,0.5,9.0,314,63,False,False,False,45,70,blue,upright,waters-edge,monster|water1,,3,squirtle,0,3,False,unevolved,True,False,False,False
+8,wartortle,1,water,,False,1.0,22.5,405,142,False,False,False,45,70,blue,upright,waters-edge,monster|water1,squirtle,3,squirtle,1,3,False,intermediate,True,False,False,False
+9,blastoise,1,water,,False,1.6,85.5,530,239,False,False,False,45,70,blue,upright,waters-edge,monster|water1,wartortle,3,squirtle,2,3,True,fully evolved,True,True,False,False
+10,caterpie,1,bug,,False,0.3,2.9,195,39,False,False,False,255,70,green,armor,forest,bug,,4,caterpie,0,3,False,unevolved,False,False,False,False
+11,metapod,1,bug,,False,0.7,9.9,205,72,False,False,False,120,70,green,squiggle,forest,bug,caterpie,4,caterpie,1,3,False,intermediate,False,False,False,False
+12,butterfree,1,bug,flying,True,1.1,32.0,395,178,False,False,False,45,70,white,bug-wings,forest,bug,metapod,4,caterpie,2,3,True,fully evolved,False,False,False,False
+13,weedle,1,bug,poison,True,0.3,3.2,195,39,False,False,False,255,70,brown,armor,forest,bug,,5,weedle,0,3,False,unevolved,False,False,False,False
+14,kakuna,1,bug,poison,True,0.6,10.0,205,72,False,False,False,120,70,yellow,squiggle,forest,bug,weedle,5,weedle,1,3,False,intermediate,False,False,False,False
+15,beedrill,1,bug,poison,True,1.0,29.5,395,178,False,False,False,45,70,yellow,bug-wings,forest,bug,kakuna,5,weedle,2,3,True,fully evolved,False,True,False,False
+16,pidgey,1,normal,flying,True,0.3,1.8,251,50,False,False,False,255,70,brown,wings,forest,flying,,6,pidgey,0,3,False,unevolved,False,False,False,False
+17,pidgeotto,1,normal,flying,True,1.1,30.0,349,122,False,False,False,120,70,brown,wings,forest,flying,pidgey,6,pidgey,1,3,False,intermediate,False,False,False,False
+18,pidgeot,1,normal,flying,True,1.5,39.5,479,216,False,False,False,45,70,brown,wings,forest,flying,pidgeotto,6,pidgey,2,3,True,fully evolved,False,True,False,False
+19,rattata,1,normal,,False,0.3,3.5,253,51,False,False,False,255,70,purple,quadruped,grassland,ground,,7,rattata,0,2,False,unevolved,False,False,False,False
+20,raticate,1,normal,,False,0.7,18.5,413,145,False,False,False,127,70,brown,quadruped,grassland,ground,rattata,7,rattata,1,2,True,fully evolved,False,False,False,False
+21,spearow,1,normal,flying,True,0.3,2.0,262,52,False,False,False,255,70,brown,wings,rough-terrain,flying,,8,spearow,0,2,False,unevolved,False,False,False,False
+22,fearow,1,normal,flying,True,1.2,38.0,442,155,False,False,False,90,70,brown,wings,rough-terrain,flying,spearow,8,spearow,1,2,True,fully evolved,False,False,False,False
+23,ekans,1,poison,,False,2.0,6.9,288,58,False,False,False,255,70,purple,squiggle,grassland,ground|dragon,,9,ekans,0,2,False,unevolved,False,False,False,False
+24,arbok,1,poison,,False,3.5,65.0,448,157,False,False,False,90,70,purple,squiggle,grassland,ground|dragon,ekans,9,ekans,1,2,True,fully evolved,False,False,False,False
+25,pikachu,1,electric,,False,0.4,6.0,320,112,False,False,False,190,70,yellow,quadruped,forest,ground|fairy,pichu,10,pichu,1,3,False,intermediate,False,False,False,True
+26,raichu,1,electric,,False,0.8,30.0,485,218,False,False,False,75,70,yellow,upright,forest,ground|fairy,pikachu,10,pichu,2,3,True,fully evolved,False,True,False,False
+27,sandshrew,1,ground,,False,0.6,12.0,300,60,False,False,False,255,70,yellow,upright,rough-terrain,ground,,11,sandshrew,0,2,False,unevolved,False,False,False,False
+28,sandslash,1,ground,,False,1.0,29.5,450,158,False,False,False,90,70,yellow,upright,rough-terrain,ground,sandshrew,11,sandshrew,1,2,True,fully evolved,False,False,False,False
+29,nidoran-f,1,poison,,False,0.4,7.0,275,55,False,False,False,235,70,blue,quadruped,grassland,monster|ground,,12,nidoran-f,0,3,False,unevolved,False,False,False,False
+30,nidorina,1,poison,,False,0.8,20.0,365,128,False,False,False,120,70,blue,quadruped,grassland,no-eggs,nidoran-f,12,nidoran-f,1,3,False,intermediate,False,False,False,False
+31,nidoqueen,1,poison,ground,True,1.3,60.0,505,227,False,False,False,45,70,blue,upright,grassland,no-eggs,nidorina,12,nidoran-f,2,3,True,fully evolved,False,False,False,False
+32,nidoran-m,1,poison,,False,0.5,9.0,273,55,False,False,False,235,70,purple,quadruped,grassland,monster|ground,,13,nidoran-m,0,3,False,unevolved,False,False,False,False
+33,nidorino,1,poison,,False,0.9,19.5,365,128,False,False,False,120,70,purple,quadruped,grassland,monster|ground,nidoran-m,13,nidoran-m,1,3,False,intermediate,False,False,False,False
+34,nidoking,1,poison,ground,True,1.4,62.0,505,227,False,False,False,45,70,purple,upright,grassland,monster|ground,nidorino,13,nidoran-m,2,3,True,fully evolved,False,False,False,False
+35,clefairy,1,fairy,,False,0.6,7.5,323,113,False,False,False,150,140,pink,upright,mountain,fairy,cleffa,14,cleffa,1,3,False,intermediate,False,False,False,False
+36,clefable,1,fairy,,False,1.3,40.0,483,217,False,False,False,25,140,pink,upright,mountain,fairy,clefairy,14,cleffa,2,3,True,fully evolved,False,True,False,False
+37,vulpix,1,fire,,False,0.6,9.9,299,60,False,False,False,190,70,brown,quadruped,grassland,ground,,15,vulpix,0,2,False,unevolved,False,False,False,False
+38,ninetales,1,fire,,False,1.1,19.9,505,177,False,False,False,75,70,yellow,quadruped,grassland,ground,vulpix,15,vulpix,1,2,True,fully evolved,False,False,False,False
+39,jigglypuff,1,normal,fairy,True,0.5,5.5,270,95,False,False,False,170,70,pink,humanoid,grassland,fairy,igglybuff,16,igglybuff,1,3,False,intermediate,False,False,False,False
+40,wigglytuff,1,normal,fairy,True,1.0,12.0,435,196,False,False,False,50,70,pink,humanoid,grassland,fairy,jigglypuff,16,igglybuff,2,3,True,fully evolved,False,False,False,False
+41,zubat,1,poison,flying,True,0.8,7.5,245,49,False,False,False,255,70,purple,wings,cave,flying,,17,zubat,0,3,False,unevolved,False,False,False,False
+42,golbat,1,poison,flying,True,1.6,55.0,455,159,False,False,False,90,70,purple,wings,cave,flying,zubat,17,zubat,1,3,False,intermediate,False,False,False,False
+43,oddish,1,grass,poison,True,0.5,5.4,320,64,False,False,False,255,70,blue,legs,grassland,plant,,18,oddish,0,4,False,unevolved,False,False,False,False
+44,gloom,1,grass,poison,True,0.8,8.6,395,138,False,False,False,120,70,blue,humanoid,grassland,plant,oddish,18,oddish,1,4,False,intermediate,False,False,False,False
+45,vileplume,1,grass,poison,True,1.2,18.6,490,221,False,False,False,45,70,red,humanoid,grassland,plant,gloom,18,oddish,2,4,True,fully evolved,False,False,False,False
+46,paras,1,bug,grass,True,0.3,5.4,285,57,False,False,False,190,70,red,armor,forest,bug|plant,,19,paras,0,2,False,unevolved,False,False,False,False
+47,parasect,1,bug,grass,True,1.0,29.5,405,142,False,False,False,75,70,red,armor,forest,bug|plant,paras,19,paras,1,2,True,fully evolved,False,False,False,False
+48,venonat,1,bug,poison,True,1.0,30.0,305,61,False,False,False,190,70,purple,humanoid,forest,bug,,20,venonat,0,2,False,unevolved,False,False,False,False
+49,venomoth,1,bug,poison,True,1.5,12.5,450,158,False,False,False,75,70,purple,bug-wings,forest,bug,venonat,20,venonat,1,2,True,fully evolved,False,False,False,False
+50,diglett,1,ground,,False,0.2,0.8,265,53,False,False,False,255,70,brown,blob,cave,ground,,21,diglett,0,2,False,unevolved,False,False,False,False
+51,dugtrio,1,ground,,False,0.7,33.3,425,149,False,False,False,50,70,brown,heads,cave,ground,diglett,21,diglett,1,2,True,fully evolved,False,False,False,False
+52,meowth,1,normal,,False,0.4,4.2,290,58,False,False,False,255,70,yellow,quadruped,urban,ground,,22,meowth,0,3,False,unevolved,False,False,False,False
+53,persian,1,normal,,False,1.0,32.0,440,154,False,False,False,90,70,yellow,quadruped,urban,ground,meowth,22,meowth,1,3,True,fully evolved,False,False,False,False
+54,psyduck,1,water,,False,0.8,19.6,320,64,False,False,False,190,70,yellow,upright,waters-edge,water1|ground,,23,psyduck,0,2,False,unevolved,False,False,False,False
+55,golduck,1,water,,False,1.7,76.6,500,175,False,False,False,75,70,blue,upright,waters-edge,water1|ground,psyduck,23,psyduck,1,2,True,fully evolved,False,False,False,False
+56,mankey,1,fighting,,False,0.5,28.0,305,61,False,False,False,190,70,brown,upright,mountain,ground,,24,mankey,0,3,False,unevolved,False,False,False,False
+57,primeape,1,fighting,,False,1.0,32.0,455,159,False,False,False,75,70,brown,upright,mountain,ground,mankey,24,mankey,1,3,False,intermediate,False,False,False,False
+58,growlithe,1,fire,,False,0.7,19.0,350,70,False,False,False,190,70,brown,quadruped,grassland,ground,,25,growlithe,0,2,False,unevolved,False,False,False,False
+59,arcanine,1,fire,,False,1.9,155.0,555,194,False,False,False,75,70,brown,quadruped,grassland,ground,growlithe,25,growlithe,1,2,True,fully evolved,False,False,False,False
+60,poliwag,1,water,,False,0.6,12.4,300,60,False,False,False,255,70,blue,legs,waters-edge,water1,,26,poliwag,0,4,False,unevolved,False,False,False,False
+61,poliwhirl,1,water,,False,1.0,20.0,385,135,False,False,False,120,70,blue,humanoid,waters-edge,water1,poliwag,26,poliwag,1,4,False,intermediate,False,False,False,False
+62,poliwrath,1,water,fighting,True,1.3,54.0,510,230,False,False,False,45,70,blue,humanoid,waters-edge,water1,poliwhirl,26,poliwag,2,4,True,fully evolved,False,False,False,False
+63,abra,1,psychic,,False,0.9,19.5,310,62,False,False,False,200,70,brown,upright,urban,humanshape,,27,abra,0,3,False,unevolved,False,False,False,False
+64,kadabra,1,psychic,,False,1.3,56.5,400,140,False,False,False,100,70,brown,upright,urban,humanshape,abra,27,abra,1,3,False,intermediate,False,False,False,False
+65,alakazam,1,psychic,,False,1.5,48.0,500,225,False,False,False,50,70,brown,humanoid,urban,humanshape,kadabra,27,abra,2,3,True,fully evolved,False,True,False,False
+66,machop,1,fighting,,False,0.8,19.5,305,61,False,False,False,180,70,gray,upright,mountain,humanshape,,28,machop,0,3,False,unevolved,False,False,False,False
+67,machoke,1,fighting,,False,1.5,70.5,405,142,False,False,False,90,70,gray,humanoid,mountain,humanshape,machop,28,machop,1,3,False,intermediate,False,False,False,False
+68,machamp,1,fighting,,False,1.6,130.0,505,227,False,False,False,45,70,gray,humanoid,mountain,humanshape,machoke,28,machop,2,3,True,fully evolved,False,False,False,False
+69,bellsprout,1,grass,poison,True,0.7,4.0,300,60,False,False,False,255,70,green,humanoid,forest,plant,,29,bellsprout,0,3,False,unevolved,False,False,False,False
+70,weepinbell,1,grass,poison,True,1.0,6.4,390,137,False,False,False,120,70,green,blob,forest,plant,bellsprout,29,bellsprout,1,3,False,intermediate,False,False,False,False
+71,victreebel,1,grass,poison,True,1.7,15.5,490,221,False,False,False,45,70,green,blob,forest,plant,weepinbell,29,bellsprout,2,3,True,fully evolved,False,True,False,False
+72,tentacool,1,water,poison,True,0.9,45.5,335,67,False,False,False,190,70,blue,tentacles,sea,water3,,30,tentacool,0,2,False,unevolved,False,False,False,False
+73,tentacruel,1,water,poison,True,1.6,55.0,515,180,False,False,False,60,70,blue,tentacles,sea,water3,tentacool,30,tentacool,1,2,True,fully evolved,False,False,False,False
+74,geodude,1,rock,ground,True,0.4,20.0,300,60,False,False,False,255,70,brown,arms,mountain,mineral,,31,geodude,0,3,False,unevolved,False,False,False,False
+75,graveler,1,rock,ground,True,1.0,105.0,390,137,False,False,False,120,70,brown,humanoid,mountain,mineral,geodude,31,geodude,1,3,False,intermediate,False,False,False,False
+76,golem,1,rock,ground,True,1.4,300.0,495,223,False,False,False,45,70,brown,humanoid,mountain,mineral,graveler,31,geodude,2,3,True,fully evolved,False,False,False,False
+77,ponyta,1,fire,,False,1.0,30.0,410,82,False,False,False,190,70,yellow,quadruped,grassland,ground,,32,ponyta,0,2,False,unevolved,False,False,False,False
+78,rapidash,1,fire,,False,1.7,95.0,500,175,False,False,False,60,70,yellow,quadruped,grassland,ground,ponyta,32,ponyta,1,2,True,fully evolved,False,False,False,False
+79,slowpoke,1,water,psychic,True,1.2,36.0,315,63,False,False,False,190,70,pink,quadruped,waters-edge,monster|water1,,33,slowpoke,0,3,False,unevolved,False,False,False,False
+80,slowbro,1,water,psychic,True,1.6,78.5,490,172,False,False,False,75,70,pink,upright,waters-edge,monster|water1,slowpoke,33,slowpoke,1,3,True,fully evolved,False,True,False,False
+81,magnemite,1,electric,steel,True,0.3,6.0,325,65,False,False,False,190,70,gray,arms,rough-terrain,mineral,,34,magnemite,0,3,False,unevolved,False,False,False,False
+82,magneton,1,electric,steel,True,1.0,60.0,465,163,False,False,False,60,70,gray,heads,rough-terrain,mineral,magnemite,34,magnemite,1,3,False,intermediate,False,False,False,False
+83,farfetchd,1,normal,flying,True,0.8,15.0,377,132,False,False,False,45,70,brown,wings,grassland,flying|ground,,35,farfetchd,0,2,False,unevolved,False,False,False,False
+84,doduo,1,normal,flying,True,1.4,39.2,310,62,False,False,False,190,70,brown,legs,grassland,flying,,36,doduo,0,2,False,unevolved,False,False,False,False
+85,dodrio,1,normal,flying,True,1.8,85.2,470,165,False,False,False,45,70,brown,legs,grassland,flying,doduo,36,doduo,1,2,True,fully evolved,False,False,False,False
+86,seel,1,water,,False,1.1,90.0,325,65,False,False,False,190,70,white,fish,sea,water1|ground,,37,seel,0,2,False,unevolved,False,False,False,False
+87,dewgong,1,water,ice,True,1.7,120.0,475,166,False,False,False,75,70,white,fish,sea,water1|ground,seel,37,seel,1,2,True,fully evolved,False,False,False,False
+88,grimer,1,poison,,False,0.9,30.0,325,65,False,False,False,190,70,purple,arms,urban,indeterminate,,38,grimer,0,2,False,unevolved,False,False,False,False
+89,muk,1,poison,,False,1.2,30.0,500,175,False,False,False,75,70,purple,arms,urban,indeterminate,grimer,38,grimer,1,2,True,fully evolved,False,False,False,False
+90,shellder,1,water,,False,0.3,4.0,305,61,False,False,False,190,70,purple,ball,sea,water3,,39,shellder,0,2,False,unevolved,False,False,False,False
+91,cloyster,1,water,ice,True,1.5,132.5,525,184,False,False,False,60,70,purple,ball,sea,water3,shellder,39,shellder,1,2,True,fully evolved,False,False,False,False
+92,gastly,1,ghost,poison,True,1.3,0.1,310,62,False,False,False,190,70,purple,ball,cave,indeterminate,,40,gastly,0,3,False,unevolved,False,False,False,False
+93,haunter,1,ghost,poison,True,1.6,0.1,405,142,False,False,False,90,70,purple,arms,cave,indeterminate,gastly,40,gastly,1,3,False,intermediate,False,False,False,False
+94,gengar,1,ghost,poison,True,1.5,40.5,500,225,False,False,False,45,70,purple,upright,cave,indeterminate,haunter,40,gastly,2,3,True,fully evolved,False,True,False,False
+95,onix,1,rock,ground,True,8.8,210.0,385,77,False,False,False,45,70,gray,squiggle,cave,mineral,,41,onix,0,2,False,unevolved,False,False,False,False
+96,drowzee,1,psychic,,False,1.0,32.4,328,66,False,False,False,190,70,yellow,humanoid,grassland,humanshape,,42,drowzee,0,2,False,unevolved,False,False,False,False
+97,hypno,1,psychic,,False,1.6,75.6,483,169,False,False,False,75,70,yellow,humanoid,grassland,humanshape,drowzee,42,drowzee,1,2,True,fully evolved,False,False,False,False
+98,krabby,1,water,,False,0.4,6.5,325,65,False,False,False,225,70,red,armor,waters-edge,water3,,43,krabby,0,2,False,unevolved,False,False,False,False
+99,kingler,1,water,,False,1.3,60.0,475,166,False,False,False,60,70,red,armor,waters-edge,water3,krabby,43,krabby,1,2,True,fully evolved,False,False,False,False
+100,voltorb,1,electric,,False,0.5,10.4,330,66,False,False,False,190,70,red,ball,urban,mineral,,44,voltorb,0,2,False,unevolved,False,False,False,False
+101,electrode,1,electric,,False,1.2,66.6,490,172,False,False,False,60,70,red,ball,urban,mineral,voltorb,44,voltorb,1,2,True,fully evolved,False,False,False,False
+102,exeggcute,1,grass,psychic,True,0.4,2.5,325,65,False,False,False,90,70,pink,heads,forest,plant,,45,exeggcute,0,2,False,unevolved,False,False,False,False
+103,exeggutor,1,grass,psychic,True,2.0,120.0,530,186,False,False,False,45,70,yellow,legs,forest,plant,exeggcute,45,exeggcute,1,2,True,fully evolved,False,False,False,False
+104,cubone,1,ground,,False,0.4,6.5,320,64,False,False,False,190,70,brown,upright,mountain,monster,,46,cubone,0,2,False,unevolved,False,False,False,False
+105,marowak,1,ground,,False,1.0,45.0,425,149,False,False,False,75,70,brown,upright,mountain,monster,cubone,46,cubone,1,2,True,fully evolved,False,False,False,False
+106,hitmonlee,1,fighting,,False,1.5,49.8,455,159,False,False,False,45,70,brown,humanoid,urban,humanshape,tyrogue,47,tyrogue,1,4,True,fully evolved,False,False,False,False
+107,hitmonchan,1,fighting,,False,1.4,50.2,455,159,False,False,False,45,70,brown,humanoid,urban,humanshape,tyrogue,47,tyrogue,1,4,True,fully evolved,False,False,False,False
+108,lickitung,1,normal,,False,1.2,65.5,385,77,False,False,False,45,70,pink,upright,grassland,monster,,48,lickitung,0,2,False,unevolved,False,False,False,False
+109,koffing,1,poison,,False,0.6,1.0,340,68,False,False,False,190,70,purple,ball,urban,indeterminate,,49,koffing,0,2,False,unevolved,False,False,False,False
+110,weezing,1,poison,,False,1.2,9.5,490,172,False,False,False,60,70,purple,heads,urban,indeterminate,koffing,49,koffing,1,2,True,fully evolved,False,False,False,False
+111,rhyhorn,1,ground,rock,True,1.0,115.0,345,69,False,False,False,120,70,gray,quadruped,rough-terrain,monster|ground,,50,rhyhorn,0,3,False,unevolved,False,False,False,False
+112,rhydon,1,ground,rock,True,1.9,120.0,485,170,False,False,False,60,70,gray,upright,rough-terrain,monster|ground,rhyhorn,50,rhyhorn,1,3,False,intermediate,False,False,False,False
+113,chansey,1,normal,,False,1.1,34.6,450,395,False,False,False,30,140,pink,upright,urban,fairy,happiny,51,happiny,1,3,False,intermediate,False,False,False,False
+114,tangela,1,grass,,False,1.0,35.0,435,87,False,False,False,45,70,blue,legs,grassland,plant,,52,tangela,0,2,False,unevolved,False,False,False,False
+115,kangaskhan,1,normal,,False,2.2,80.0,490,172,False,False,False,45,70,brown,upright,grassland,monster,,53,kangaskhan,0,1,True,single-stage,False,True,False,False
+116,horsea,1,water,,False,0.4,8.0,295,59,False,False,False,225,70,blue,blob,sea,water1|dragon,,54,horsea,0,3,False,unevolved,False,False,False,False
+117,seadra,1,water,,False,1.2,25.0,440,154,False,False,False,75,70,blue,blob,sea,water1|dragon,horsea,54,horsea,1,3,False,intermediate,False,False,False,False
+118,goldeen,1,water,,False,0.6,15.0,320,64,False,False,False,225,70,red,fish,waters-edge,water2,,55,goldeen,0,2,False,unevolved,False,False,False,False
+119,seaking,1,water,,False,1.3,39.0,450,158,False,False,False,60,70,red,fish,waters-edge,water2,goldeen,55,goldeen,1,2,True,fully evolved,False,False,False,False
+120,staryu,1,water,,False,0.8,34.5,340,68,False,False,False,225,70,brown,blob,sea,water3,,56,staryu,0,2,False,unevolved,False,False,False,False
+121,starmie,1,water,psychic,True,1.1,80.0,520,182,False,False,False,60,70,purple,blob,sea,water3,staryu,56,staryu,1,2,True,fully evolved,False,True,False,False
+122,mr-mime,1,psychic,fairy,True,1.3,54.5,460,161,False,False,False,45,70,pink,humanoid,urban,humanshape,mime-jr,57,mime-jr,1,3,False,intermediate,False,False,False,False
+123,scyther,1,bug,flying,True,1.5,56.0,500,100,False,False,False,45,70,green,bug-wings,grassland,bug,,58,scyther,0,3,False,unevolved,False,False,False,False
+124,jynx,1,ice,psychic,True,1.4,40.6,455,159,False,False,False,45,70,red,humanoid,urban,humanshape,smoochum,59,smoochum,1,2,True,fully evolved,False,False,False,False
+125,electabuzz,1,electric,,False,1.1,30.0,490,172,False,False,False,45,70,yellow,upright,grassland,humanshape,elekid,60,elekid,1,3,False,intermediate,False,False,False,False
+126,magmar,1,fire,,False,1.3,44.5,495,173,False,False,False,45,70,red,upright,mountain,humanshape,magby,61,magby,1,3,False,intermediate,False,False,False,False
+127,pinsir,1,bug,,False,1.5,55.0,500,175,False,False,False,45,70,brown,humanoid,forest,bug,,62,pinsir,0,1,True,single-stage,False,True,False,False
+128,tauros,1,normal,,False,1.4,88.4,490,172,False,False,False,45,70,brown,quadruped,grassland,ground,,63,tauros,0,1,True,single-stage,False,False,False,False
+129,magikarp,1,water,,False,0.9,10.0,200,40,False,False,False,255,70,red,fish,waters-edge,water2|dragon,,64,magikarp,0,2,False,unevolved,False,False,False,False
+130,gyarados,1,water,flying,True,6.5,235.0,540,189,False,False,False,45,70,blue,squiggle,waters-edge,water2|dragon,magikarp,64,magikarp,1,2,True,fully evolved,False,True,False,False
+131,lapras,1,water,ice,True,2.5,220.0,535,187,False,False,False,45,70,blue,fish,sea,monster|water1,,65,lapras,0,1,True,single-stage,False,False,False,False
+132,ditto,1,normal,,False,0.3,4.0,288,101,False,False,False,35,70,purple,ball,urban,ditto,,66,ditto,0,1,True,single-stage,False,False,False,False
+133,eevee,1,normal,,False,0.3,6.5,325,65,False,False,False,45,70,brown,quadruped,urban,ground,,67,eevee,0,9,False,unevolved,False,False,True,True
+134,vaporeon,1,water,,False,1.0,29.0,525,184,False,False,False,45,70,blue,quadruped,urban,ground,eevee,67,eevee,1,9,True,fully evolved,False,False,True,True
+135,jolteon,1,electric,,False,0.8,24.5,525,184,False,False,False,45,70,yellow,quadruped,urban,ground,eevee,67,eevee,1,9,True,fully evolved,False,False,True,True
+136,flareon,1,fire,,False,0.9,25.0,525,184,False,False,False,45,70,red,quadruped,urban,ground,eevee,67,eevee,1,9,True,fully evolved,False,False,True,True
+137,porygon,1,normal,,False,0.8,36.5,395,79,False,False,False,45,70,pink,legs,urban,mineral,,68,porygon,0,3,False,unevolved,False,False,False,False
+138,omanyte,1,rock,water,True,0.4,7.5,355,71,False,False,False,45,70,blue,tentacles,sea,water1|water3,,69,omanyte,0,2,False,unevolved,False,False,False,False
+139,omastar,1,rock,water,True,1.0,35.0,495,173,False,False,False,45,70,blue,tentacles,sea,water1|water3,omanyte,69,omanyte,1,2,True,fully evolved,False,False,False,False
+140,kabuto,1,rock,water,True,0.5,11.5,355,71,False,False,False,45,70,brown,armor,sea,water1|water3,,70,kabuto,0,2,False,unevolved,False,False,False,False
+141,kabutops,1,rock,water,True,1.3,40.5,495,173,False,False,False,45,70,brown,upright,sea,water1|water3,kabuto,70,kabuto,1,2,True,fully evolved,False,False,False,False
+142,aerodactyl,1,rock,flying,True,1.8,59.0,515,180,False,False,False,45,70,purple,wings,mountain,flying,,71,aerodactyl,0,1,True,single-stage,False,True,False,False
+143,snorlax,1,normal,,False,2.1,460.0,540,189,False,False,False,25,70,black,humanoid,mountain,monster,munchlax,72,munchlax,1,2,True,fully evolved,False,False,False,False
+144,articuno,1,ice,flying,True,1.7,55.4,580,261,True,False,False,3,35,blue,wings,rare,no-eggs,,73,articuno,0,1,True,single-stage,False,False,False,False
+145,zapdos,1,electric,flying,True,1.6,52.6,580,261,True,False,False,3,35,yellow,wings,rare,no-eggs,,74,zapdos,0,1,True,single-stage,False,False,False,False
+146,moltres,1,fire,flying,True,2.0,60.0,580,261,True,False,False,3,35,yellow,wings,rare,no-eggs,,75,moltres,0,1,True,single-stage,False,False,False,False
+147,dratini,1,dragon,,False,1.8,3.3,300,60,False,False,False,45,35,blue,squiggle,waters-edge,water1|dragon,,76,dratini,0,3,False,unevolved,False,False,False,False
+148,dragonair,1,dragon,,False,4.0,16.5,420,147,False,False,False,45,35,blue,squiggle,waters-edge,water1|dragon,dratini,76,dratini,1,3,False,intermediate,False,False,False,False
+149,dragonite,1,dragon,flying,True,2.2,210.0,600,270,False,False,False,45,35,brown,upright,waters-edge,water1|dragon,dragonair,76,dratini,2,3,True,fully evolved,False,True,False,False
+150,mewtwo,1,psychic,,False,2.0,122.0,680,306,True,False,False,3,0,purple,upright,rare,no-eggs,,77,mewtwo,0,1,True,single-stage,False,True,False,False
+151,mew,1,psychic,,False,0.4,4.0,600,270,False,True,False,45,100,pink,upright,rare,no-eggs,,78,mew,0,1,True,single-stage,False,False,False,False
+152,chikorita,2,grass,,False,0.9,6.4,318,64,False,False,False,45,70,green,quadruped,grassland,monster|plant,,79,chikorita,0,3,False,unevolved,True,False,False,False
+153,bayleef,2,grass,,False,1.2,15.8,405,142,False,False,False,45,70,green,quadruped,grassland,monster|plant,chikorita,79,chikorita,1,3,False,intermediate,True,False,False,False
+154,meganium,2,grass,,False,1.8,100.5,525,236,False,False,False,45,70,green,quadruped,grassland,monster|plant,bayleef,79,chikorita,2,3,True,fully evolved,True,True,False,False
+163,hoothoot,2,normal,flying,True,0.7,21.2,262,52,False,False,False,255,70,brown,wings,forest,flying,,83,hoothoot,0,2,False,unevolved,False,False,False,False
+164,noctowl,2,normal,flying,True,1.6,40.8,452,158,False,False,False,90,70,brown,wings,forest,flying,hoothoot,83,hoothoot,1,2,True,fully evolved,False,False,False,False
+170,chinchou,2,water,electric,True,0.5,12.0,330,66,False,False,False,190,70,blue,fish,sea,water2,,86,chinchou,0,2,False,unevolved,False,False,False,False
+171,lanturn,2,water,electric,True,1.2,22.5,460,161,False,False,False,75,70,blue,fish,sea,water2,chinchou,86,chinchou,1,2,True,fully evolved,False,False,False,False
+179,mareep,2,electric,,False,0.6,7.8,280,56,False,False,False,235,70,white,quadruped,grassland,monster|ground,,89,mareep,0,3,False,unevolved,False,False,False,False
+180,flaaffy,2,electric,,False,0.8,13.3,365,128,False,False,False,120,70,pink,upright,grassland,monster|ground,mareep,89,mareep,1,3,False,intermediate,False,False,False,False
+181,ampharos,2,electric,,False,1.4,61.5,510,230,False,False,False,45,70,yellow,upright,grassland,monster|ground,flaaffy,89,mareep,2,3,True,fully evolved,False,True,False,False
+187,hoppip,2,grass,flying,True,0.4,0.5,250,50,False,False,False,255,70,pink,upright,grassland,fairy|plant,,92,hoppip,0,3,False,unevolved,False,False,False,False
+188,skiploom,2,grass,flying,True,0.6,1.0,340,119,False,False,False,120,70,green,upright,grassland,fairy|plant,hoppip,92,hoppip,1,3,False,intermediate,False,False,False,False
+189,jumpluff,2,grass,flying,True,0.8,3.0,460,207,False,False,False,45,70,blue,upright,grassland,fairy|plant,skiploom,92,hoppip,2,3,True,fully evolved,False,False,False,False
+196,espeon,2,psychic,,False,0.9,26.5,525,184,False,False,False,45,70,purple,quadruped,urban,ground,eevee,67,eevee,1,9,True,fully evolved,False,False,True,True
+197,umbreon,2,dark,,False,1.0,27.0,525,184,False,False,False,45,35,black,quadruped,urban,ground,eevee,67,eevee,1,9,True,fully evolved,False,False,True,True
+199,slowking,2,water,psychic,True,2.0,79.5,490,172,False,False,False,70,70,pink,upright,waters-edge,monster|water1,slowpoke,33,slowpoke,1,3,True,fully evolved,False,False,False,False
+202,wobbuffet,2,psychic,,False,1.3,28.5,405,142,False,False,False,45,70,blue,blob,cave,indeterminate,wynaut,100,wynaut,1,2,True,fully evolved,False,False,False,False
+206,dunsparce,2,normal,,False,1.5,14.0,415,145,False,False,False,190,70,yellow,squiggle,cave,ground,,103,dunsparce,0,2,False,unevolved,False,False,False,False
+208,steelix,2,steel,ground,True,9.2,400.0,510,179,False,False,False,25,70,gray,squiggle,cave,mineral,onix,41,onix,1,2,True,fully evolved,False,True,False,False
+213,shuckle,2,bug,rock,True,0.6,20.5,505,177,False,False,False,190,70,yellow,armor,mountain,bug,,107,shuckle,0,1,True,single-stage,False,False,False,False
+215,sneasel,2,dark,ice,True,0.9,28.0,430,86,False,False,False,60,35,black,upright,forest,ground,,109,sneasel,0,3,False,unevolved,False,False,False,False
+216,teddiursa,2,normal,,False,0.6,8.8,330,66,False,False,False,120,70,brown,upright,mountain,ground,,110,teddiursa,0,3,False,unevolved,False,False,False,False
+217,ursaring,2,normal,,False,1.8,125.8,500,175,False,False,False,60,70,brown,upright,mountain,ground,teddiursa,110,teddiursa,1,3,False,intermediate,False,False,False,False
+225,delibird,2,ice,flying,True,0.9,16.0,330,116,False,False,False,45,70,red,wings,mountain,water1|ground,,115,delibird,0,1,True,single-stage,False,False,False,False
+226,mantine,2,water,flying,True,2.1,220.0,485,170,False,False,False,25,70,purple,wings,sea,water1,mantyke,116,mantyke,1,2,True,fully evolved,False,False,False,False
+228,houndour,2,dark,fire,True,0.6,10.8,330,66,False,False,False,120,35,black,quadruped,rough-terrain,ground,,118,houndour,0,2,False,unevolved,False,False,False,False
+229,houndoom,2,dark,fire,True,1.4,35.0,500,175,False,False,False,45,35,black,quadruped,rough-terrain,ground,houndour,118,houndour,1,2,True,fully evolved,False,True,False,False
+235,smeargle,2,normal,,False,1.2,58.0,250,88,False,False,False,45,70,white,upright,urban,ground,,121,smeargle,0,1,True,single-stage,False,False,False,False
+236,tyrogue,2,fighting,,False,0.7,21.0,210,42,False,False,True,75,70,purple,humanoid,urban,no-eggs,,47,tyrogue,0,4,False,unevolved,False,False,False,False
+241,miltank,2,normal,,False,1.2,75.5,490,172,False,False,False,45,70,pink,upright,grassland,ground,,122,miltank,0,1,True,single-stage,False,False,False,False
+243,raikou,2,electric,,False,1.9,178.0,580,261,True,False,False,3,35,yellow,quadruped,grassland,no-eggs,,123,raikou,0,1,True,single-stage,False,False,False,False
+244,entei,2,fire,,False,2.1,198.0,580,261,True,False,False,3,35,brown,quadruped,grassland,no-eggs,,124,entei,0,1,True,single-stage,False,False,False,False
+245,suicune,2,water,,False,2.0,187.0,580,261,True,False,False,3,35,blue,quadruped,grassland,no-eggs,,125,suicune,0,1,True,single-stage,False,False,False,False
+246,larvitar,2,rock,ground,True,0.6,72.0,300,60,False,False,False,45,35,green,upright,mountain,monster,,126,larvitar,0,3,False,unevolved,False,False,False,False
+247,pupitar,2,rock,ground,True,1.2,152.0,410,144,False,False,False,45,35,gray,squiggle,mountain,monster,larvitar,126,larvitar,1,3,False,intermediate,False,False,False,False
+248,tyranitar,2,rock,dark,True,2.0,202.0,600,270,False,False,False,45,35,green,upright,mountain,monster,pupitar,126,larvitar,2,3,True,fully evolved,False,True,False,False
+249,lugia,2,psychic,flying,True,5.2,216.0,680,306,True,False,False,3,0,white,wings,rare,no-eggs,,127,lugia,0,1,True,single-stage,False,False,False,False
+251,celebi,2,psychic,grass,True,0.6,5.0,600,270,False,True,False,45,100,green,humanoid,forest,no-eggs,,129,celebi,0,1,True,single-stage,False,False,False,False
+270,lotad,3,water,grass,True,0.5,2.6,220,44,False,False,False,255,70,green,armor,waters-edge,water1|plant,,136,lotad,0,3,False,unevolved,False,False,False,False
+271,lombre,3,water,grass,True,1.2,32.5,340,119,False,False,False,120,70,green,humanoid,waters-edge,water1|plant,lotad,136,lotad,1,3,False,intermediate,False,False,False,False
+272,ludicolo,3,water,grass,True,1.5,55.0,480,216,False,False,False,45,70,green,humanoid,waters-edge,water1|plant,lombre,136,lotad,2,3,True,fully evolved,False,False,False,False
+273,seedot,3,grass,,False,0.5,4.0,220,44,False,False,False,255,70,brown,legs,forest,ground|plant,,137,seedot,0,3,False,unevolved,False,False,False,False
+274,nuzleaf,3,grass,dark,True,1.0,28.0,340,119,False,False,False,120,70,brown,humanoid,forest,ground|plant,seedot,137,seedot,1,3,False,intermediate,False,False,False,False
+275,shiftry,3,grass,dark,True,1.3,59.6,480,216,False,False,False,45,70,brown,humanoid,forest,ground|plant,nuzleaf,137,seedot,2,3,True,fully evolved,False,False,False,False
+280,ralts,3,psychic,fairy,True,0.4,6.6,198,40,False,False,False,235,35,white,humanoid,urban,humanshape|indeterminate,,140,ralts,0,4,False,unevolved,False,False,False,False
+281,kirlia,3,psychic,fairy,True,0.8,20.2,278,97,False,False,False,120,35,white,humanoid,urban,humanshape|indeterminate,ralts,140,ralts,1,4,False,intermediate,False,False,False,False
+282,gardevoir,3,psychic,fairy,True,1.6,48.4,518,233,False,False,False,45,35,white,humanoid,urban,humanshape|indeterminate,kirlia,140,ralts,2,4,True,fully evolved,False,True,False,False
+287,slakoth,3,normal,,False,0.8,24.0,280,56,False,False,False,255,70,brown,quadruped,forest,ground,,143,slakoth,0,3,False,unevolved,False,False,False,False
+288,vigoroth,3,normal,,False,1.4,46.5,440,154,False,False,False,120,70,white,upright,forest,ground,slakoth,143,slakoth,1,3,False,intermediate,False,False,False,False
+289,slaking,3,normal,,False,2.0,130.5,670,252,False,False,False,45,70,brown,humanoid,forest,ground,vigoroth,143,slakoth,2,3,True,fully evolved,False,False,False,False
+290,nincada,3,bug,ground,True,0.5,5.5,266,53,False,False,False,255,70,gray,armor,forest,bug,,144,nincada,0,3,False,unevolved,False,False,False,False
+291,ninjask,3,bug,flying,True,0.8,12.0,456,160,False,False,False,120,70,yellow,bug-wings,forest,bug,nincada,144,nincada,1,3,True,fully evolved,False,False,False,False
+292,shedinja,3,bug,ghost,True,0.8,1.2,236,83,False,False,False,45,70,brown,blob,forest,mineral,nincada,144,nincada,1,3,True,fully evolved,False,False,False,False
+296,makuhita,3,fighting,,False,1.0,86.4,237,47,False,False,False,180,70,yellow,humanoid,mountain,humanshape,,146,makuhita,0,2,False,unevolved,False,False,False,False
+297,hariyama,3,fighting,,False,2.3,253.8,474,166,False,False,False,200,70,brown,humanoid,mountain,humanshape,makuhita,146,makuhita,1,2,True,fully evolved,False,False,False,False
+302,sableye,3,dark,ghost,True,0.5,11.0,380,133,False,False,False,45,35,purple,humanoid,cave,humanshape,,149,sableye,0,1,True,single-stage,False,True,False,False
+303,mawile,3,steel,fairy,True,0.6,11.5,380,133,False,False,False,45,70,black,humanoid,cave,ground|fairy,,150,mawile,0,1,True,single-stage,False,True,False,False
+308,medicham,3,fighting,psychic,True,1.3,31.5,410,144,False,False,False,90,70,red,humanoid,mountain,humanshape,meditite,152,meditite,1,2,True,fully evolved,False,True,False,False
+309,electrike,3,electric,,False,0.6,15.2,295,59,False,False,False,120,70,green,quadruped,grassland,ground,,153,electrike,0,2,False,unevolved,False,False,False,False
+310,manectric,3,electric,,False,1.5,40.2,475,166,False,False,False,45,70,yellow,quadruped,grassland,ground,electrike,153,electrike,1,2,True,fully evolved,False,True,False,False
+318,carvanha,3,water,dark,True,0.8,20.8,305,61,False,False,False,225,35,red,fish,sea,water2,,160,carvanha,0,2,False,unevolved,False,False,False,False
+319,sharpedo,3,water,dark,True,1.8,88.8,460,161,False,False,False,60,35,blue,fish,sea,water2,carvanha,160,carvanha,1,2,True,fully evolved,False,True,False,False
+322,numel,3,fire,ground,True,0.7,24.0,305,61,False,False,False,255,70,yellow,quadruped,mountain,ground,,162,numel,0,2,False,unevolved,False,False,False,False
+323,camerupt,3,fire,ground,True,1.9,220.0,460,161,False,False,False,150,70,red,quadruped,mountain,ground,numel,162,numel,1,2,True,fully evolved,False,True,False,False
+325,spoink,3,psychic,,False,0.7,30.6,330,66,False,False,False,255,70,black,arms,mountain,ground,,164,spoink,0,2,False,unevolved,False,False,False,False
+326,grumpig,3,psychic,,False,0.9,71.5,470,165,False,False,False,60,70,purple,upright,mountain,ground,spoink,164,spoink,1,2,True,fully evolved,False,False,False,False
+333,swablu,3,normal,flying,True,0.4,1.2,310,62,False,False,False,255,70,blue,wings,forest,flying|dragon,,168,swablu,0,2,False,unevolved,False,False,False,False
+334,altaria,3,dragon,flying,True,1.1,20.6,490,172,False,False,False,45,70,blue,wings,forest,flying|dragon,swablu,168,swablu,1,2,True,fully evolved,False,True,False,False
+337,lunatone,3,rock,psychic,True,1.0,168.0,460,161,False,False,False,45,70,yellow,ball,cave,mineral,,171,lunatone,0,1,True,single-stage,False,False,False,False
+338,solrock,3,rock,psychic,True,1.2,154.0,460,161,False,False,False,45,70,red,ball,cave,mineral,,172,solrock,0,1,True,single-stage,False,False,False,False
+341,corphish,3,water,,False,0.6,11.5,308,62,False,False,False,205,70,red,armor,waters-edge,water1|water3,,174,corphish,0,2,False,unevolved,False,False,False,False
+342,crawdaunt,3,water,dark,True,1.1,32.8,468,164,False,False,False,155,70,red,armor,waters-edge,water1|water3,corphish,174,corphish,1,2,True,fully evolved,False,False,False,False
+349,feebas,3,water,,False,0.6,7.4,200,40,False,False,False,255,70,brown,fish,waters-edge,water1|dragon,,178,feebas,0,2,False,unevolved,False,False,False,False
+350,milotic,3,water,,False,6.2,162.0,540,189,False,False,False,60,70,pink,squiggle,waters-edge,water1|dragon,feebas,178,feebas,1,2,True,fully evolved,False,False,False,False
+355,duskull,3,ghost,,False,0.8,15.0,295,59,False,False,False,190,35,black,arms,forest,indeterminate,,182,duskull,0,3,False,unevolved,False,False,False,False
+356,dusclops,3,ghost,,False,1.6,30.6,455,159,False,False,False,90,35,black,humanoid,forest,indeterminate,duskull,182,duskull,1,3,False,intermediate,False,False,False,False
+357,tropius,3,grass,flying,True,2.0,100.0,460,161,False,False,False,200,70,green,quadruped,forest,monster|plant,,183,tropius,0,1,True,single-stage,False,False,False,False
+359,absol,3,dark,,False,1.2,47.0,465,163,False,False,False,30,35,white,quadruped,mountain,ground,,185,absol,0,1,True,single-stage,False,True,False,False
+370,luvdisc,3,water,,False,0.6,8.7,330,116,False,False,False,225,70,pink,fish,sea,water2,,190,luvdisc,0,1,True,single-stage,False,False,False,False
+371,bagon,3,dragon,,False,0.6,42.1,300,60,False,False,False,45,35,blue,humanoid,rough-terrain,dragon,,191,bagon,0,3,False,unevolved,False,False,False,False
+372,shelgon,3,dragon,,False,1.1,110.5,420,147,False,False,False,45,35,white,quadruped,rough-terrain,dragon,bagon,191,bagon,1,3,False,intermediate,False,False,False,False
+373,salamence,3,dragon,flying,True,1.5,102.6,600,270,False,False,False,45,35,blue,quadruped,rough-terrain,dragon,shelgon,191,bagon,2,3,True,fully evolved,False,True,False,False
+380,latias,3,dragon,psychic,True,1.4,40.0,600,270,True,False,False,3,90,red,wings,waters-edge,no-eggs,,196,latias,0,1,True,single-stage,False,True,False,False
+381,latios,3,dragon,psychic,True,2.0,60.0,600,270,True,False,False,3,90,blue,wings,waters-edge,no-eggs,,197,latios,0,1,True,single-stage,False,True,False,False
+382,kyogre,3,water,,False,4.5,352.0,670,302,True,False,False,3,0,blue,fish,sea,no-eggs,,198,kyogre,0,1,True,single-stage,False,False,False,False
+383,groudon,3,ground,,False,3.5,950.0,670,302,True,False,False,3,0,red,upright,rough-terrain,no-eggs,,199,groudon,0,1,True,single-stage,False,False,False,False
+384,rayquaza,3,dragon,flying,True,7.0,206.5,680,306,True,False,False,45,0,green,squiggle,rare,no-eggs,,200,rayquaza,0,1,True,single-stage,False,True,False,False
+406,budew,4,grass,poison,True,0.2,1.2,280,56,False,False,True,255,70,green,humanoid,,no-eggs,,158,budew,0,3,False,unevolved,False,False,False,False
+417,pachirisu,4,electric,,False,0.4,3.9,405,142,False,False,False,200,100,white,quadruped,,ground|fairy,,215,pachirisu,0,1,True,single-stage,False,False,False,False
+427,buneary,4,normal,,False,0.4,5.5,350,70,False,False,False,190,0,brown,upright,,ground|humanshape,,220,buneary,0,2,False,unevolved,False,False,False,False
+428,lopunny,4,normal,,False,1.2,33.3,480,168,False,False,False,60,140,brown,upright,,ground|humanshape,buneary,220,buneary,1,2,True,fully evolved,False,True,False,False
+436,bronzor,4,steel,psychic,True,0.5,60.5,300,60,False,False,False,255,70,green,ball,,mineral,,224,bronzor,0,2,False,unevolved,False,False,False,False
+437,bronzong,4,steel,psychic,True,1.3,187.0,500,175,False,False,False,90,70,green,arms,,mineral,bronzor,224,bronzor,1,2,True,fully evolved,False,False,False,False
+442,spiritomb,4,ghost,dark,True,1.0,108.0,485,170,False,False,False,100,70,purple,blob,,indeterminate,,229,spiritomb,0,1,True,single-stage,False,False,False,False
+447,riolu,4,fighting,,False,0.7,20.2,285,57,False,False,True,75,70,blue,upright,,no-eggs,,232,riolu,0,2,False,unevolved,False,False,False,False
+448,lucario,4,fighting,steel,True,1.2,54.0,525,184,False,False,False,45,70,blue,upright,,ground|humanshape,riolu,232,riolu,1,2,True,fully evolved,False,True,False,False
+449,hippopotas,4,ground,,False,0.8,49.5,330,66,False,False,False,140,70,brown,quadruped,,ground,,233,hippopotas,0,2,False,unevolved,False,False,False,False
+450,hippowdon,4,ground,,False,2.0,300.0,525,184,False,False,False,60,70,brown,quadruped,,ground,hippopotas,233,hippopotas,1,2,True,fully evolved,False,False,False,False
+453,croagunk,4,poison,fighting,True,0.7,23.0,300,60,False,False,False,140,100,blue,humanoid,,humanshape,,235,croagunk,0,2,False,unevolved,False,False,False,False
+454,toxicroak,4,poison,fighting,True,1.3,44.4,490,172,False,False,False,75,70,blue,humanoid,,humanshape,croagunk,235,croagunk,1,2,True,fully evolved,False,False,False,False
+459,snover,4,grass,ice,True,1.0,50.5,334,67,False,False,False,120,70,white,upright,,monster|plant,,239,snover,0,2,False,unevolved,False,False,False,False
+460,abomasnow,4,grass,ice,True,2.2,135.5,494,173,False,False,False,60,70,white,upright,,monster|plant,snover,239,snover,1,2,True,fully evolved,False,True,False,False
+462,magnezone,4,electric,steel,True,1.2,180.0,535,241,False,False,False,30,70,gray,arms,,mineral,magneton,34,magnemite,2,3,True,fully evolved,False,False,False,False
+465,tangrowth,4,grass,,False,2.0,128.6,535,187,False,False,False,30,70,blue,humanoid,,plant,tangela,52,tangela,1,2,True,fully evolved,False,False,False,False
+470,leafeon,4,grass,,False,1.0,25.5,525,184,False,False,False,45,35,green,quadruped,,ground,eevee,67,eevee,1,9,True,fully evolved,False,False,True,True
+471,glaceon,4,ice,,False,0.8,25.9,525,184,False,False,False,45,35,blue,quadruped,,ground,eevee,67,eevee,1,9,True,fully evolved,False,False,True,True
+477,dusknoir,4,ghost,,False,2.2,106.6,525,236,False,False,False,45,35,black,arms,,indeterminate,dusclops,182,duskull,2,3,True,fully evolved,False,False,False,False
+478,froslass,4,ice,ghost,True,1.3,26.6,480,168,False,False,False,75,70,white,arms,,fairy|mineral,snorunt,186,snorunt,1,3,True,fully evolved,False,True,False,False
+479,rotom,4,electric,ghost,True,0.3,0.3,440,154,False,False,False,45,70,red,ball,,indeterminate,,240,rotom,0,1,True,single-stage,False,False,False,False
+483,dialga,4,steel,dragon,True,5.4,683.0,680,306,True,False,False,3,0,white,quadruped,,no-eggs,,244,dialga,0,1,True,single-stage,False,False,False,False
+485,heatran,4,fire,steel,True,1.7,430.0,600,270,True,False,False,3,100,brown,quadruped,,no-eggs,,246,heatran,0,1,True,single-stage,False,True,False,False
+486,regigigas,4,normal,,False,3.7,420.0,670,302,True,False,False,3,0,white,humanoid,,no-eggs,,247,regigigas,0,1,True,single-stage,False,False,False,False
+488,cresselia,4,psychic,,False,1.5,85.6,580,270,True,False,False,3,100,yellow,squiggle,,no-eggs,,249,cresselia,0,1,True,single-stage,False,False,False,False
+492,shaymin,4,grass,,False,0.2,2.1,600,270,False,True,False,45,100,green,quadruped,,no-eggs,,253,shaymin,0,1,True,single-stage,False,False,False,False
+494,victini,5,psychic,fire,True,0.4,4.0,600,270,False,True,False,3,100,yellow,humanoid,,no-eggs,,255,victini,0,1,True,single-stage,False,False,False,False
+506,lillipup,5,normal,,False,0.4,4.1,275,55,False,False,False,255,70,brown,quadruped,,ground,,260,lillipup,0,3,False,unevolved,False,False,False,False
+507,herdier,5,normal,,False,0.9,14.7,370,130,False,False,False,120,70,gray,quadruped,,ground,lillipup,260,lillipup,1,3,False,intermediate,False,False,False,False
+508,stoutland,5,normal,,False,1.2,61.0,500,225,False,False,False,45,70,gray,quadruped,,ground,herdier,260,lillipup,2,3,True,fully evolved,False,False,False,False
+524,roggenrola,5,rock,,False,0.4,18.0,280,56,False,False,False,255,70,blue,legs,,mineral,,268,roggenrola,0,3,False,unevolved,False,False,False,False
+525,boldore,5,rock,,False,0.9,102.0,390,137,False,False,False,120,70,blue,tentacles,,mineral,roggenrola,268,roggenrola,1,3,False,intermediate,False,False,False,False
+526,gigalith,5,rock,,False,1.7,260.0,515,232,False,False,False,45,70,blue,tentacles,,mineral,boldore,268,roggenrola,2,3,True,fully evolved,False,False,False,False
+527,woobat,5,psychic,flying,True,0.4,2.1,323,65,False,False,False,190,70,blue,wings,,flying|ground,,269,woobat,0,2,False,unevolved,False,False,False,False
+528,swoobat,5,psychic,flying,True,0.9,10.5,425,149,False,False,False,45,70,blue,wings,,flying|ground,woobat,269,woobat,1,2,True,fully evolved,False,False,False,False
+535,tympole,5,water,,False,0.5,4.5,294,59,False,False,False,255,70,blue,fish,,water1,,273,tympole,0,3,False,unevolved,False,False,False,False
+536,palpitoad,5,water,ground,True,0.8,17.0,384,134,False,False,False,120,70,blue,upright,,water1,tympole,273,tympole,1,3,False,intermediate,False,False,False,False
+537,seismitoad,5,water,ground,True,1.5,62.0,509,229,False,False,False,45,70,blue,humanoid,,water1,palpitoad,273,tympole,2,3,True,fully evolved,False,False,False,False
+546,cottonee,5,grass,fairy,True,0.3,0.6,280,56,False,False,False,190,70,green,ball,,fairy|plant,,278,cottonee,0,2,False,unevolved,False,False,False,False
+547,whimsicott,5,grass,fairy,True,0.7,6.6,480,168,False,False,False,75,70,green,humanoid,,fairy|plant,cottonee,278,cottonee,1,2,True,fully evolved,False,False,False,False
+548,petilil,5,grass,,False,0.5,6.6,280,56,False,False,False,190,70,green,blob,,plant,,279,petilil,0,2,False,unevolved,False,False,False,False
+549,lilligant,5,grass,,False,1.1,16.3,480,168,False,False,False,75,70,green,blob,,plant,petilil,279,petilil,1,2,True,fully evolved,False,False,False,False
+557,dwebble,5,bug,rock,True,0.3,14.5,325,65,False,False,False,190,70,red,armor,,bug|mineral,,284,dwebble,0,2,False,unevolved,False,False,False,False
+558,crustle,5,bug,rock,True,1.4,200.0,485,170,False,False,False,75,70,red,armor,,bug|mineral,dwebble,284,dwebble,1,2,True,fully evolved,False,False,False,False
+559,scraggy,5,dark,fighting,True,0.6,11.8,348,70,False,False,False,180,35,yellow,upright,,ground|dragon,,285,scraggy,0,2,False,unevolved,False,False,False,False
+560,scrafty,5,dark,fighting,True,1.1,30.0,488,171,False,False,False,90,70,red,upright,,ground|dragon,scraggy,285,scraggy,1,2,True,fully evolved,False,True,False,False
+569,garbodor,5,poison,,False,1.9,107.3,474,166,False,False,False,60,70,green,humanoid,,mineral,trubbish,290,trubbish,1,2,True,fully evolved,False,False,False,False
+570,zorua,5,dark,,False,0.7,12.5,330,66,False,False,False,75,70,gray,quadruped,,ground,,291,zorua,0,2,False,unevolved,False,False,False,False
+571,zoroark,5,dark,,False,1.6,81.1,510,179,False,False,False,45,70,gray,upright,,ground,zorua,291,zorua,1,2,True,fully evolved,False,False,False,False
+587,emolga,5,electric,flying,True,0.4,5.0,428,150,False,False,False,200,70,white,quadruped,,ground,,298,emolga,0,1,True,single-stage,False,False,False,False
+615,cryogonal,5,ice,,False,1.1,148.0,515,180,False,False,False,25,70,blue,ball,,mineral,,311,cryogonal,0,1,True,single-stage,False,False,False,False
+623,golurk,5,ground,ghost,True,2.8,330.0,483,169,False,False,False,90,70,green,humanoid,,mineral,golett,316,golett,1,2,True,fully evolved,False,True,False,False
+627,rufflet,5,normal,flying,True,0.5,10.5,350,70,False,False,False,190,70,white,wings,,flying,,319,rufflet,0,2,False,unevolved,False,False,False,False
+628,braviary,5,normal,flying,True,1.5,41.0,510,179,False,False,False,60,70,red,wings,,flying,rufflet,319,rufflet,1,2,True,fully evolved,False,False,False,False
+633,deino,5,dark,dragon,True,0.8,17.3,300,60,False,False,False,45,35,blue,quadruped,,dragon,,323,deino,0,3,False,unevolved,False,False,False,False
+634,zweilous,5,dark,dragon,True,1.4,50.0,420,147,False,False,False,45,35,blue,quadruped,,dragon,deino,323,deino,1,3,False,intermediate,False,False,False,False
+635,hydreigon,5,dark,dragon,True,1.8,160.0,600,270,False,False,False,45,35,blue,upright,,dragon,zweilous,323,deino,2,3,True,fully evolved,False,False,False,False
+637,volcarona,5,bug,fire,True,1.6,46.0,550,248,False,False,False,15,70,white,bug-wings,,bug,larvesta,324,larvesta,1,2,True,fully evolved,False,False,False,False
+646,kyurem,5,dragon,ice,True,3.0,325.0,660,297,True,False,False,3,0,gray,upright,,no-eggs,,333,kyurem,0,1,True,single-stage,False,False,False,False
+661,fletchling,6,normal,flying,True,0.3,1.7,278,56,False,False,False,255,70,red,wings,,flying,,341,fletchling,0,3,False,unevolved,False,False,False,False
+662,fletchinder,6,fire,flying,True,0.7,16.0,382,134,False,False,False,120,70,red,wings,,flying,fletchling,341,fletchling,1,3,False,intermediate,False,False,False,False
+663,talonflame,6,fire,flying,True,1.2,24.5,499,175,False,False,False,45,70,red,wings,,flying,fletchinder,341,fletchling,2,3,True,fully evolved,False,False,False,False
+667,litleo,6,fire,normal,True,0.6,13.5,369,74,False,False,False,220,70,brown,quadruped,,ground,,343,litleo,0,2,False,unevolved,False,False,False,False
+668,pyroar,6,fire,normal,True,1.5,81.5,507,177,False,False,False,65,70,brown,quadruped,,ground,litleo,343,litleo,1,2,True,fully evolved,False,True,False,False
+669,flabebe,6,fairy,,False,0.1,0.1,303,61,False,False,False,225,70,white,arms,,fairy,,344,flabebe,0,3,False,unevolved,False,False,False,False
+670,floette,6,fairy,,False,0.2,0.9,371,130,False,False,False,120,70,white,arms,,fairy,flabebe,344,flabebe,1,3,False,intermediate,False,True,False,False
+671,florges,6,fairy,,False,1.1,10.0,552,248,False,False,False,45,70,white,arms,,fairy,floette,344,flabebe,2,3,True,fully evolved,False,False,False,False
+676,furfrou,6,normal,,False,1.2,28.0,472,165,False,False,False,160,70,white,quadruped,,ground,,347,furfrou,0,1,True,single-stage,False,False,False,False
+682,spritzee,6,fairy,,False,0.2,0.5,341,68,False,False,False,200,70,pink,arms,,fairy,,350,spritzee,0,2,False,unevolved,False,False,False,False
+683,aromatisse,6,fairy,,False,0.8,15.5,462,162,False,False,False,140,70,pink,humanoid,,fairy,spritzee,350,spritzee,1,2,True,fully evolved,False,False,False,False
+692,clauncher,6,water,,False,0.5,8.3,330,66,False,False,False,225,70,blue,armor,,water1|water3,,355,clauncher,0,2,False,unevolved,False,False,False,False
+693,clawitzer,6,water,,False,1.3,35.3,500,100,False,False,False,55,70,blue,squiggle,,water1|water3,clauncher,355,clauncher,1,2,True,fully evolved,False,False,False,False
+694,helioptile,6,electric,normal,True,0.5,6.0,289,58,False,False,False,190,70,yellow,upright,,monster|dragon,,356,helioptile,0,2,False,unevolved,False,False,False,False
+695,heliolisk,6,electric,normal,True,1.0,21.0,481,168,False,False,False,75,70,yellow,upright,,monster|dragon,helioptile,356,helioptile,1,2,True,fully evolved,False,False,False,False
+700,sylveon,6,fairy,,False,1.0,23.5,525,184,False,False,False,45,70,pink,quadruped,,ground,eevee,67,eevee,1,9,True,fully evolved,False,False,True,True
+701,hawlucha,6,fighting,flying,True,0.8,21.5,500,175,False,False,False,100,70,green,humanoid,,flying|humanshape,,359,hawlucha,0,1,True,single-stage,False,True,False,False
+709,trevenant,6,ghost,grass,True,1.5,71.0,474,166,False,False,False,60,70,brown,tentacles,,plant|indeterminate,phantump,364,phantump,1,2,True,fully evolved,False,False,False,False
+710,pumpkaboo,6,ghost,grass,True,0.4,5.0,335,67,False,False,False,120,70,brown,ball,,indeterminate,,365,pumpkaboo,0,2,False,unevolved,False,False,False,False
+711,gourgeist,6,ghost,grass,True,0.9,12.5,494,173,False,False,False,60,70,brown,blob,,indeterminate,pumpkaboo,365,pumpkaboo,1,2,True,fully evolved,False,False,False,False
+712,bergmite,6,ice,,False,1.0,99.5,304,61,False,False,False,190,70,blue,quadruped,,monster|mineral,,366,bergmite,0,2,False,unevolved,False,False,False,False
+713,avalugg,6,ice,,False,2.0,505.0,514,180,False,False,False,55,70,blue,quadruped,,monster|mineral,bergmite,366,bergmite,1,2,True,fully evolved,False,False,False,False
+714,noibat,6,flying,dragon,True,0.5,8.0,245,49,False,False,False,190,70,purple,wings,,flying|dragon,,367,noibat,0,2,False,unevolved,False,False,False,False
+715,noivern,6,flying,dragon,True,1.5,85.0,535,187,False,False,False,45,70,purple,wings,,flying|dragon,noibat,367,noibat,1,2,True,fully evolved,False,False,False,False
+716,xerneas,6,fairy,,False,3.0,215.0,680,306,True,False,False,45,0,blue,quadruped,,no-eggs,,368,xerneas,0,1,True,single-stage,False,False,False,False
+717,yveltal,6,dark,flying,True,5.8,203.0,680,306,True,False,False,45,0,red,wings,,no-eggs,,369,yveltal,0,1,True,single-stage,False,False,False,False
+718,zygarde,6,dragon,ground,True,5.0,305.0,600,270,True,False,False,3,0,green,squiggle,,no-eggs,,370,zygarde,0,1,True,single-stage,False,True,False,False
+721,volcanion,6,fire,water,True,1.7,195.0,600,270,False,True,False,3,100,brown,quadruped,,no-eggs,,373,volcanion,0,1,True,single-stage,False,False,False,False
+734,yungoos,7,normal,,False,0.4,6.0,253,51,False,False,False,255,70,brown,quadruped,,ground,,378,yungoos,0,2,False,unevolved,False,False,False,False
+735,gumshoos,7,normal,,False,0.7,14.2,418,146,False,False,False,127,70,brown,quadruped,,ground,yungoos,378,yungoos,1,2,True,fully evolved,False,False,False,False
+742,cutiefly,7,bug,fairy,True,0.1,0.2,304,61,False,False,False,190,70,yellow,armor,,bug|fairy,,382,cutiefly,0,2,False,unevolved,False,False,False,False
+743,ribombee,7,bug,fairy,True,0.2,0.5,464,162,False,False,False,75,70,yellow,bug-wings,,bug|fairy,cutiefly,382,cutiefly,1,2,True,fully evolved,False,False,False,False
+745,lycanroc,7,rock,,False,0.8,25.0,487,170,False,False,False,90,70,brown,quadruped,,ground,rockruff,383,rockruff,1,2,True,fully evolved,False,False,False,False
+746,wishiwashi,7,water,,False,0.2,0.3,175,61,False,False,False,60,70,blue,fish,,water2,,384,wishiwashi,0,1,True,single-stage,False,False,False,False
+759,stufful,7,normal,fighting,True,0.5,6.8,340,68,False,False,False,140,70,pink,quadruped,,ground,,391,stufful,0,2,False,unevolved,False,False,False,False
+760,bewear,7,normal,fighting,True,2.1,135.0,500,175,False,False,False,70,70,pink,upright,,ground,stufful,391,stufful,1,2,True,fully evolved,False,False,False,False
+780,drampa,7,normal,dragon,True,3.0,185.0,485,170,False,False,False,70,70,white,squiggle,,monster|dragon,,406,drampa,0,1,True,single-stage,False,True,False,False
+781,dhelmise,7,ghost,grass,True,3.9,210.0,517,181,False,False,False,25,70,green,blob,,mineral,,407,dhelmise,0,1,True,single-stage,False,False,False,False
+802,marshadow,7,fighting,ghost,True,0.7,22.2,600,270,False,True,False,3,0,gray,humanoid,,no-eggs,,423,marshadow,0,1,True,single-stage,False,False,False,False
+813,scorbunny,8,fire,,False,0.3,4.5,310,62,False,False,False,45,50,white,upright,,ground|humanshape,,431,scorbunny,0,3,False,unevolved,True,False,False,False
+814,raboot,8,fire,,False,0.6,9.0,420,147,False,False,False,45,50,gray,upright,,ground|humanshape,scorbunny,431,scorbunny,1,3,False,intermediate,True,False,False,False
+815,cinderace,8,fire,,False,1.4,33.0,530,265,False,False,False,45,50,white,upright,,ground|humanshape,raboot,431,scorbunny,2,3,True,fully evolved,True,False,False,False
+816,sobble,8,water,,False,0.3,4.0,310,62,False,False,False,45,50,blue,quadruped,,water1|ground,,432,sobble,0,3,False,unevolved,True,False,False,False
+817,drizzile,8,water,,False,0.7,11.5,420,147,False,False,False,45,50,blue,upright,,water1|ground,sobble,432,sobble,1,3,False,intermediate,True,False,False,False
+818,inteleon,8,water,,False,1.9,45.2,530,265,False,False,False,45,50,blue,upright,,water1|ground,drizzile,432,sobble,2,3,True,fully evolved,True,False,False,False
+827,nickit,8,dark,,False,0.6,8.9,245,49,False,False,False,255,50,brown,quadruped,,ground,,436,nickit,0,2,False,unevolved,False,False,False,False
+828,thievul,8,dark,,False,1.2,19.9,455,159,False,False,False,127,50,brown,quadruped,,ground,nickit,436,nickit,1,2,True,fully evolved,False,False,False,False
+829,gossifleur,8,grass,,False,0.4,2.2,250,50,False,False,False,190,50,green,blob,,plant,,437,gossifleur,0,2,False,unevolved,False,False,False,False
+830,eldegoss,8,grass,,False,0.5,2.5,460,161,False,False,False,75,50,green,blob,,plant,gossifleur,437,gossifleur,1,2,True,fully evolved,False,False,False,False
+840,applin,8,grass,dragon,True,0.2,0.5,260,52,False,False,False,255,50,green,squiggle,,plant|dragon,,442,applin,0,5,False,unevolved,False,False,False,False
+841,flapple,8,grass,dragon,True,0.3,1.0,485,170,False,False,False,45,50,green,wings,,plant|dragon,applin,442,applin,1,5,True,fully evolved,False,False,False,False
+842,appletun,8,grass,dragon,True,0.4,13.0,485,170,False,False,False,45,50,green,quadruped,,plant|dragon,applin,442,applin,1,5,True,fully evolved,False,False,False,False
+850,sizzlipede,8,fire,bug,True,0.7,1.0,305,61,False,False,False,190,50,red,tentacles,,bug,,447,sizzlipede,0,2,False,unevolved,False,False,False,False
+851,centiskorch,8,fire,bug,True,3.0,120.0,525,184,False,False,False,75,50,red,tentacles,,bug,sizzlipede,447,sizzlipede,1,2,True,fully evolved,False,False,False,False
+872,snom,8,ice,bug,True,0.3,3.8,185,37,False,False,False,190,50,white,squiggle,,bug,,455,snom,0,2,False,unevolved,False,False,False,False
+873,frosmoth,8,ice,bug,True,1.3,42.0,475,166,False,False,False,75,50,white,bug-wings,,bug,snom,455,snom,1,2,True,fully evolved,False,False,False,False
+874,stonjourner,8,rock,,False,2.5,520.0,470,165,False,False,False,60,50,gray,legs,,mineral,,456,stonjourner,0,1,True,single-stage,False,False,False,False
+875,eiscue,8,ice,,False,1.4,89.0,470,165,False,False,False,60,50,blue,upright,,water1|ground,,457,eiscue,0,1,True,single-stage,False,False,False,False
+880,dracozolt,8,electric,dragon,True,1.8,190.0,505,177,False,False,False,45,50,green,upright,,no-eggs,,461,dracozolt,0,1,True,single-stage,False,False,False,False
+883,arctovish,8,water,ice,True,2.0,175.0,505,177,False,False,False,45,50,blue,fish,,no-eggs,,464,arctovish,0,1,True,single-stage,False,False,False,False
+884,duraludon,8,steel,dragon,True,1.8,40.0,535,187,False,False,False,45,50,white,upright,,mineral|dragon,,465,duraludon,0,2,False,unevolved,False,False,False,False
+885,dreepy,8,dragon,ghost,True,0.5,2.0,270,54,False,False,False,45,50,green,squiggle,,indeterminate|dragon,,466,dreepy,0,3,False,unevolved,False,False,False,False
+886,drakloak,8,dragon,ghost,True,1.4,11.0,410,144,False,False,False,45,50,green,arms,,indeterminate|dragon,dreepy,466,dreepy,1,3,False,intermediate,False,False,False,False
+887,dragapult,8,dragon,ghost,True,3.0,50.0,600,300,False,False,False,45,50,green,upright,,indeterminate|dragon,drakloak,466,dreepy,2,3,True,fully evolved,False,False,False,False
+894,regieleki,8,electric,,False,1.2,145.0,580,290,True,False,False,3,35,yellow,humanoid,,no-eggs,,472,regieleki,0,1,True,single-stage,False,False,False,False
+895,regidrago,8,dragon,,False,2.1,200.0,580,290,True,False,False,3,35,green,humanoid,,no-eggs,,473,regidrago,0,1,True,single-stage,False,False,False,False
+901,ursaluna,8,ground,normal,True,2.4,290.0,550,275,False,False,False,75,50,brown,quadruped,,ground,ursaring,110,teddiursa,2,3,True,fully evolved,False,False,False,False
+932,nacli,9,rock,,False,0.4,16.0,280,56,False,False,False,255,50,brown,ball,,mineral,,489,nacli,0,3,False,unevolved,False,False,False,False
+933,naclstack,9,rock,,False,0.6,105.0,355,124,False,False,False,120,50,brown,quadruped,,mineral,nacli,489,nacli,1,3,False,intermediate,False,False,False,False
+934,garganacl,9,rock,,False,2.3,240.0,500,250,False,False,False,45,50,brown,humanoid,,mineral,naclstack,489,nacli,2,3,True,fully evolved,False,False,False,False
+937,ceruledge,9,fire,ghost,True,1.6,62.0,525,263,False,False,False,25,20,blue,humanoid,,humanshape,charcadet,490,charcadet,1,3,True,fully evolved,False,False,False,False
+944,shroodle,9,poison,normal,True,0.2,0.7,290,58,False,False,False,190,50,gray,quadruped,,ground,,494,shroodle,0,2,False,unevolved,False,False,False,False
+945,grafaiai,9,poison,normal,True,0.7,27.2,485,170,False,False,False,90,50,gray,upright,,ground,shroodle,494,shroodle,1,2,True,fully evolved,False,False,False,False
+957,tinkatink,9,fairy,steel,True,0.4,8.9,297,59,False,False,False,190,50,pink,humanoid,,fairy,,501,tinkatink,0,3,False,unevolved,False,False,False,False
+958,tinkatuff,9,fairy,steel,True,0.7,59.1,380,133,False,False,False,90,50,pink,humanoid,,fairy,tinkatink,501,tinkatink,1,3,False,intermediate,False,False,False,False
+959,tinkaton,9,fairy,steel,True,0.7,112.8,506,253,False,False,False,45,50,pink,humanoid,,fairy,tinkatuff,501,tinkatink,2,3,True,fully evolved,False,False,False,False
+964,palafin,9,water,,False,1.3,60.2,457,160,False,False,False,45,50,blue,fish,,ground|water2,finizen,504,finizen,1,2,True,fully evolved,False,False,False,False
+971,greavard,9,ghost,,False,0.6,35.0,290,58,False,False,False,120,50,white,quadruped,,ground,,509,greavard,0,2,False,unevolved,False,False,False,False
+972,houndstone,9,ghost,,False,2.0,15.0,488,171,False,False,False,60,50,white,quadruped,,ground,greavard,509,greavard,1,2,True,fully evolved,False,False,False,False
+982,dudunsparce,9,normal,,False,3.6,39.2,520,182,False,False,False,45,50,yellow,squiggle,,ground,dunsparce,103,dunsparce,1,2,True,fully evolved,False,False,False,False
+984,great-tusk,9,ground,fighting,True,2.2,320.0,570,285,False,False,False,30,0,purple,quadruped,,no-eggs,,515,great-tusk,0,1,True,single-stage,False,False,False,False
+985,scream-tail,9,fairy,psychic,True,1.2,8.0,570,285,False,False,False,50,0,pink,upright,,no-eggs,,516,scream-tail,0,1,True,single-stage,False,False,False,False
+987,flutter-mane,9,ghost,fairy,True,1.4,4.0,570,285,False,False,False,30,0,gray,wings,,no-eggs,,518,flutter-mane,0,1,True,single-stage,False,False,False,False
+989,sandy-shocks,9,electric,ground,True,2.3,60.0,570,285,False,False,False,30,0,gray,quadruped,,no-eggs,,520,sandy-shocks,0,1,True,single-stage,False,False,False,False
+992,iron-hands,9,fighting,electric,True,1.8,380.7,570,285,False,False,False,50,0,gray,humanoid,,no-eggs,,523,iron-hands,0,1,True,single-stage,False,False,False,False
+995,iron-thorns,9,rock,electric,True,1.6,303.0,570,285,False,False,False,30,0,green,upright,,no-eggs,,526,iron-thorns,0,1,True,single-stage,False,False,False,False
+999,gimmighoul,9,ghost,,False,0.3,5.0,300,60,False,False,False,45,50,brown,blob,,no-eggs,,528,gimmighoul,0,2,False,unevolved,False,False,False,False
+1000,gholdengo,9,steel,ghost,True,1.2,30.0,550,275,False,False,False,45,50,yellow,humanoid,,no-eggs,gimmighoul,528,gimmighoul,1,2,True,fully evolved,False,False,False,False
+1004,chi-yu,9,dark,fire,True,0.4,4.9,570,285,True,False,False,6,0,red,fish,,no-eggs,,532,chi-yu,0,1,True,single-stage,False,False,False,False
+1005,roaring-moon,9,dragon,dark,True,2.0,380.0,590,295,False,False,False,10,0,green,quadruped,,no-eggs,,533,roaring-moon,0,1,True,single-stage,False,False,False,False
+1006,iron-valiant,9,fairy,fighting,True,1.4,35.0,590,295,False,False,False,10,0,white,humanoid,,no-eggs,,534,iron-valiant,0,1,True,single-stage,False,False,False,False
+1009,walking-wake,9,water,dragon,True,3.5,280.0,590,295,False,False,False,5,0,blue,upright,,no-eggs,,537,walking-wake,0,1,True,single-stage,False,False,False,False
+1010,iron-leaves,9,grass,psychic,True,1.5,125.0,590,295,False,False,False,5,0,green,quadruped,,no-eggs,,538,iron-leaves,0,1,True,single-stage,False,False,False,False
+1011,dipplin,9,grass,dragon,True,0.4,4.4,485,170,False,False,False,45,50,green,heads,,plant|dragon,applin,442,applin,1,5,False,intermediate,False,False,False,False
+1014,okidogi,9,poison,fighting,True,1.8,92.2,555,278,True,False,False,3,0,black,upright,,no-eggs,,540,okidogi,0,1,True,single-stage,False,False,False,False
+1015,munkidori,9,poison,psychic,True,1.0,12.2,555,278,True,False,False,3,0,black,humanoid,,no-eggs,,541,munkidori,0,1,True,single-stage,False,False,False,False
+1016,fezandipiti,9,poison,fairy,True,1.4,30.1,555,278,True,False,False,3,0,black,wings,,no-eggs,,542,fezandipiti,0,1,True,single-stage,False,False,False,False
+1017,ogerpon,9,grass,,False,1.2,39.8,550,275,True,False,False,5,50,green,humanoid,,no-eggs,,543,ogerpon,0,1,True,single-stage,False,False,False,False
+1018,archaludon,9,steel,dragon,True,2.0,60.0,600,300,False,False,False,10,50,white,upright,,mineral|dragon,duraludon,465,duraludon,1,2,True,fully evolved,False,False,False,False
+1019,hydrapple,9,grass,dragon,True,1.8,93.0,540,270,False,False,False,10,50,green,heads,,plant|dragon,dipplin,442,applin,2,5,True,fully evolved,False,False,False,False
+1021,raging-bolt,9,electric,dragon,True,5.2,480.0,590,295,False,False,False,10,0,yellow,quadruped,,no-eggs,,545,raging-bolt,0,1,True,single-stage,False,False,False,False
+1022,iron-boulder,9,rock,psychic,True,1.5,162.5,590,295,False,False,False,10,0,gray,quadruped,,no-eggs,,547,iron-boulder,0,1,True,single-stage,False,False,False,False
+1023,iron-crown,9,steel,psychic,True,1.6,156.0,590,295,False,False,False,10,0,blue,quadruped,,no-eggs,,546,iron-crown,0,1,True,single-stage,False,False,False,False
+1024,terapagos,9,normal,,False,0.2,6.5,450,90,True,False,False,255,50,blue,quadruped,,no-eggs,,548,terapagos,0,1,True,single-stage,False,False,False,False
+1025,pecharunt,9,poison,ghost,True,0.3,0.3,600,300,False,True,False,3,0,purple,ball,,no-eggs,,549,pecharunt,0,1,True,single-stage,False,False,False,False
