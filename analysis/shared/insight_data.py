@@ -18,9 +18,20 @@ TYPE_COLORS = {  # muted, Northwestern-compatible stand-ins for the 18 biologica
 
 
 def load_cards(con=None):
-    """One row per priced card: v_card_metrics + set release + card meta + Pokémon meta (NaN for Trainers/Energy)."""
+    """One row per priced card: v_card_metrics + set release + card meta + Pokémon meta (NaN for Trainers/Energy).
+    usd is the card's latest price on or before the analysis date (v_card_metrics itself uses the database's
+    latest date); cards without a price by then are dropped. Other v_card_metrics columns are not cut off."""
     m = sql("""SELECT m.*, s.release_date, s.name AS set_name FROM v_card_metrics m JOIN sets s USING (set_id)
                WHERE m.usd IS NOT NULL""", con)
+    as_of = analysis_date()  # noqa: F405
+    last = sql("""SELECT card_id, price AS usd, price_date AS usd_date FROM (
+                      SELECT card_id, price, price_date,
+                             ROW_NUMBER() OVER (PARTITION BY card_id ORDER BY price_date DESC) AS rn
+                      FROM v_card_history WHERE price_date <= ?) WHERE rn = 1""", con, params=(as_of,))
+    last = last.set_index("card_id")
+    m["usd"] = m.card_id.map(last.usd)
+    m["usd_date"] = m.card_id.map(last.usd_date)
+    m = m[m.usd.notna()].reset_index(drop=True)
     cm = pd.read_csv(META / "card_meta.csv")
     pm = pd.read_csv(META / "pokemon_meta.csv")
     d = m.merge(cm, on="card_id", how="left").merge(pm, on="dex_id", how="left", suffixes=("", "_pk"))

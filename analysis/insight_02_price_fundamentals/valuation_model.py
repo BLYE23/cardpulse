@@ -55,6 +55,8 @@ def oos(X, y, groups, make):
 
 
 def main():
+    as_of = analysis_date()
+    record_analysis_date(OUT)
     d = run_sql_file(HERE / "valuation_model.sql")["cards"]
     pm = pd.read_csv(INPUTS / "pokemon_meta.csv")
     d = d.merge(pm, on="dex_id").reset_index(drop=True)
@@ -193,7 +195,7 @@ def main():
     ax2.grid(axis="y", visible=False)
     fig.suptitle("What determines a Pokémon card's price?", x=0.05, ha="left", y=1.07, fontsize=19, fontweight="bold", color=NU_PURPLE)
     gb = RES[(RES.learner == "gradient boosting")]
-    footer(fig, f"Source: CardPulse M2 database (2026-11-29) + PokéAPI. Gradient boosting scored lower (OOS R² {gb.oos_r2.min()*100:.0f}–{gb.oos_r2.max()*100:.0f}%) "
+    footer(fig, f"Source: CardPulse M2 database ({as_of}) + PokéAPI. Gradient boosting scored lower (OOS R² {gb.oos_r2.min()*100:.0f}–{gb.oos_r2.max()*100:.0f}%) "
                 "at this sample size, so the linear model is reported. Grouped CV keeps every Pokémon species in a single fold.", y=-0.06)
     save(fig, OUT, "chart")
 

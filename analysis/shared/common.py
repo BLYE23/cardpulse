@@ -14,8 +14,13 @@ own marker, because grey vs magenta is close under deuteranopia.
 """
 from __future__ import annotations
 
+import argparse
+import datetime
+import functools
+import json
 import os
 import sqlite3
+import sys
 from pathlib import Path
 
 import matplotlib
@@ -74,28 +79,112 @@ def sql(query: str, con: sqlite3.Connection | None = None, params=()) -> pd.Data
             con.close()
 
 
+# ---- analysis date (cutoff) ---------------------------------------------------------------
+# Every insight uses one analysis date: the latest snapshot it treats as "today"; later prices are ignored.
+# Default: the latest US (TCGplayer) price date of the cards' main printings (v_card_history). This is the
+# website's v_as_of restricted to the printings the analyses use. Override with --as-of YYYY-MM-DD (any script
+# or run_all.py) or the environment variable CARDPULSE_AS_OF. A date without prices is an error: no other date
+# is substituted.
+REFERENCE_AS_OF = "2026-11-29"   # the snapshot behind the final presentation (check_results.py)
+AS_OF_ENV = "CARDPULSE_AS_OF"
+MIN_AS_OF_COVERAGE = 0.5         # the analysis date must price at least half of the cards priced up to it
+
+
+class AnalysisDateError(SystemExit):
+    """A clean exit with a message when the analysis date cannot be used."""
+
+
+def _requested_as_of() -> tuple[str | None, str]:
+    ap = argparse.ArgumentParser(add_help=False)
+    ap.add_argument("--as-of")
+    args, _ = ap.parse_known_args(sys.argv[1:])
+    value, source = (args.as_of, "--as-of") if args.as_of else (os.environ.get(AS_OF_ENV), AS_OF_ENV)
+    if not value:
+        return None, "latest US price date in the database"
+    try:
+        if len(value) != 10:
+            raise ValueError
+        datetime.date.fromisoformat(value)
+    except ValueError:
+        raise AnalysisDateError(f"{source}: expected a date as YYYY-MM-DD, got {value!r}") from None
+    return value, source
+
+
+@functools.lru_cache(maxsize=None)
+def _resolve_as_of(requested: str | None, source: str, db: str) -> str:
+    counts = sql("SELECT price_date, COUNT(*) AS n FROM v_card_history GROUP BY price_date ORDER BY price_date")
+    if counts.empty:
+        raise AnalysisDateError(f"{db}: no TCGplayer prices in v_card_history")
+    by_date = dict(zip(counts.price_date, counts.n))
+    as_of = requested or counts.price_date.iloc[-1]
+    if as_of not in by_date:
+        before = [d for d in by_date if d < as_of][-2:]
+        after = [d for d in by_date if d > as_of][:2]
+        raise AnalysisDateError(
+            f"No US prices on {as_of} ({source}) in {db}. Nearest price dates: before {before or 'none'}, "
+            f"after {after or 'none'}. Choose one with --as-of; no other date is substituted.")
+    priced = int(sql("SELECT COUNT(DISTINCT card_id) AS n FROM v_card_history WHERE price_date <= ?",
+                     params=(as_of,)).n[0])
+    if by_date[as_of] < MIN_AS_OF_COVERAGE * priced:
+        raise AnalysisDateError(
+            f"{as_of} ({source}) has prices for only {by_date[as_of]} of {priced} cards, so it is not a full "
+            f"snapshot. Choose a complete snapshot date with --as-of.")
+    return as_of
+
+
+def analysis_date(verbose: bool = True) -> str:
+    """The analysis date (YYYY-MM-DD), validated against the database (see the block comment above)."""
+    requested, source = _requested_as_of()
+    as_of = _resolve_as_of(requested, source, str(DB_PATH))
+    if verbose and not getattr(analysis_date, "printed", False):
+        print(f"Analysis date: {as_of} ({source})", flush=True)
+        analysis_date.printed = True
+    return as_of
+
+
+def record_analysis_date(folder: Path) -> None:
+    """Write <folder>/analysis_date.json, so check_results.py knows which analysis date produced the outputs."""
+    folder.mkdir(parents=True, exist_ok=True)
+    _, source = _requested_as_of()
+    (folder / "analysis_date.json").write_text(json.dumps(
+        {"as_of": analysis_date(verbose=False), "chosen_by": source}, indent=2) + "\n")
+
+
 def run_sql_file(path: Path, con: sqlite3.Connection | None = None) -> dict[str, pd.DataFrame]:
     """Run every statement in a .sql file that starts with a `-- name: <x>` header.
-    Returns {name: DataFrame}."""
+    Statements may use the named parameter :as_of (the analysis date). Returns {name: DataFrame}."""
     text = Path(path).read_text()
     out = {}
     for block in text.split("-- name:")[1:]:
         name, body = block.split("\n", 1)
         body = body.strip().rstrip(";")
         if body:
-            out[name.strip()] = sql(body, con)
+            params = {"as_of": analysis_date()} if ":as_of" in body else ()
+            out[name.strip()] = sql(body, con, params)
     return out
 
 
-def card_history(con=None) -> pd.DataFrame:
-    """Wide matrix: card_id x price_date (primary printing, TCGplayer USD)."""
-    h = sql("SELECT card_id, price_date, price FROM v_card_history", con)
+def card_history(con=None, as_of: str | None = None) -> pd.DataFrame:
+    """Wide matrix: card_id x price_date (primary printing, TCGplayer USD), dates up to the analysis date."""
+    as_of = as_of or analysis_date()
+    h = sql("SELECT card_id, price_date, price FROM v_card_history WHERE price_date <= ?", con, params=(as_of,))
     return h.pivot(index="card_id", columns="price_date", values="price")
 
 
-def monthly_dates(wide: pd.DataFrame) -> list[str]:
-    """The 34 monthly tcgcsv archive dates (the 8th of each month)."""
-    return sorted(c for c in wide.columns if c[8:] == "08" and c <= "2026-11-08")
+def snapshot_grid(available, as_of: str | None = None) -> list[str]:
+    """Monthly analysis grid: every 8th-of-month price date before the analysis date, then the analysis date
+    itself, once (also when it is an 8th). Daily dates in between are not used. Raises if the analysis date
+    has no prices, instead of substituting an older date."""
+    as_of = as_of or analysis_date()
+    available = set(available)
+    if as_of not in available:
+        raise AnalysisDateError(f"No prices on the analysis date {as_of}; no other date is substituted.")
+    return sorted({d for d in available if d[8:] == "08" and d < as_of} | {as_of})
+
+
+def monthly_dates(wide: pd.DataFrame, as_of: str | None = None) -> list[str]:
+    """The 8th-of-month dates before the analysis date."""
+    return snapshot_grid(wide.columns, as_of)[:-1]
 
 
 # ---- chart styling ----------------------------------------------------------------------

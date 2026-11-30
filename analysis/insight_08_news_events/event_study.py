@@ -21,8 +21,8 @@ ORIGINAL_MEGA = {3, 6, 9, 15, 18, 65, 80, 94, 115, 127, 130, 142, 150, 181, 208,
 
 
 def main():
-    W = card_history()
-    dates = snapshot_dates(W)
+    W = card_history()                       # prices up to the analysis date
+    dates = snapshot_dates(W)                # monthly 8th-of-month grid + the analysis date
     d = load_cards()
     meta = d.set_index("card_id")[["stratum", "dex_id", "set_id", "category", "generation_num", "mega_capable",
                                     "eeveelution", "species"]]
@@ -84,6 +84,7 @@ def main():
         out[c] = out[c].round(4)
     OUT = OUTPUT / "insight_08_news_events"
     OUT.mkdir(parents=True, exist_ok=True)
+    record_analysis_date(OUT)
     out.to_csv(OUT / "event_study_results.csv", index=False)
     print(f"wrote {OUT.name}/event_study_results.csv ({len(out)} rows)")
 

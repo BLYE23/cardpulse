@@ -1,8 +1,9 @@
 """Exploratory event-study engine for monthly card prices (read-only on the DB).
 
 Design (documented in Round2_Data_Insights_Report.md):
-* Observation dates: the 34 monthly tcgcsv snapshots (8th of each month, 2024-02-08 .. 2026-11-08) plus the
-  2026-11-29 snapshot. Daily points (11-20..11-27) are not used, so every window has monthly resolution.
+* Observation dates: the monthly tcgcsv snapshots (8th of each month, from 2024-02-08) before the analysis date,
+  plus the analysis date itself (common.snapshot_grid; for the presentation: 2024-02-08 .. 2026-11-08 + 2026-11-29).
+  Daily points in between are not used, so every window has monthly resolution.
 * Event window: pre = last snapshot strictly BEFORE the event date; post = first snapshot ON/AFTER it.
   A one-month window therefore contains the event somewhere inside it; we never claim a daily reaction.
   Horizon +1 extends the post date by one more month (persistence check).
@@ -18,11 +19,14 @@ Design (documented in Round2_Data_Insights_Report.md):
 import numpy as np
 import pandas as pd
 
+from common import snapshot_grid
+
 RNG = np.random.default_rng(20261129)
 
 
-def snapshot_dates(wide):
-    return sorted(c for c in wide.columns if (c[8:] == "08" and c <= "2026-11-08")) + ["2026-11-29"]
+def snapshot_dates(wide, as_of=None):
+    """Monthly 8th-of-month dates before the analysis date, then the analysis date (see common.snapshot_grid)."""
+    return snapshot_grid(wide.columns, as_of)
 
 
 def window_for(event_date, dates, horizon=0):

@@ -66,6 +66,8 @@ def ols(df):
 
 
 def main():
+    as_of = analysis_date()
+    record_analysis_date(OUT)
     q = run_sql_file(HERE / "generation_premium.sql")
     allc, strata = q["cards"], q["strata_counts"]
     print(strata)
@@ -141,7 +143,7 @@ def main():
     bstq.to_csv(OUT / "data_bst_quartiles.csv")
     model.to_csv(OUT / "data_ols.csv")
     (OUT / "numbers.json").write_text(json.dumps({
-        "as_of": "2026-11-29", "main_sample_cards": len(main_s), "main_sample_pokemon": int(main_s.dex_id.nunique()),
+        "as_of": as_of, "main_sample_cards": len(main_s), "main_sample_pokemon": int(main_s.dex_id.nunique()),
         "era_by_set": era_tbl.round(4).to_dict(orient="records"), "pooled": pooled,
         "bst_spearman": [float(rho.statistic), float(rho.pvalue)],
         "bst_quartiles": bstq.round(4).reset_index().astype({"bst_quartile": str}).to_dict(orient="records"),
@@ -200,7 +202,7 @@ def main():
     ax2.grid(axis="x", visible=False)
     fig.suptitle("Card prices follow a Pokémon's age, not its battle stats", x=0.065, y=1.08, ha="left",
                  fontsize=18, fontweight="bold", color=NU_PURPLE)
-    footer(fig, f"Source: CardPulse M2 database, TCGplayer prices as of 2026-11-29, PokéAPI species data. "
+    footer(fig, f"Source: CardPulse M2 database, TCGplayer prices as of {as_of}, PokéAPI species data. "
                 f"{len(main_s)} Pokémon cards in Evolving Skies, Prismatic Evolutions and Mega Evolution, "
                 f"Eeveelutions excluded; strata with ≥5 cards.", y=-0.06)
     save(fig, OUT, "chart")
@@ -219,7 +221,7 @@ def main():
     ax.set_title("Stronger Pokémon are not priced higher")
     subtitle(ax, f"Each dot = one card. Spearman ρ = {rho.statistic:+.2f}; colour shows generation era")
     ax.legend(loc="upper left", fontsize=10)
-    footer(fig, "Source: CardPulse M2 database (2026-11-29) + PokéAPI. Modern three sets, Eeveelutions excluded.")
+    footer(fig, f"Source: CardPulse M2 database ({as_of}) + PokéAPI. Modern three sets, Eeveelutions excluded.")
     save(fig, OUT, "chart_bst_scatter")
 
 

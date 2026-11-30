@@ -30,6 +30,8 @@ SETS = {"sv08.5": "Prismatic Evolutions (Jan 2025)", "me01": "Mega Evolution (Se
 
 
 def main():
+    as_of = analysis_date()
+    record_analysis_date(OUT)
     df = run_sql_file(HERE / "set_lifecycle.sql")["modern_prices"]
     pm = pd.read_csv(INPUTS / "pokemon_meta.csv")
     out, cards_out, summ = [], [], {}
@@ -37,6 +39,9 @@ def main():
         d = df[df.set_id == s]
         P = d.pivot(index="card_id", columns="price_date", values="price").dropna()   # fixed cohort
         age = d.drop_duplicates("price_date").set_index("price_date").months_since_release.reindex(P.columns)
+        if P.empty or P.columns[-1] != as_of:  # never report an older date as the latest snapshot
+            raise AnalysisDateError(f"{label}: no fixed cohort priced on the analysis date {as_of} "
+                                    f"(latest date in the cohort: {P.columns[-1] if len(P.columns) else 'none'})")
         first = P.columns[0]
         vw = P.sum() / P[first].sum()
         chase, bulk = P[P[first] >= 20], P[P[first] < 1]
@@ -79,6 +84,9 @@ def main():
     # ---- trait resistance tests (12 months after first snapshot), Pokémon cards >= $1 ----
     tests = []
     for s, a, b in [("sv08.5", "2025-02-08", "2026-02-08"), ("me01", "2025-10-08", "2026-10-08")]:
+        if b > as_of:  # the 12-month window is not complete by the analysis date
+            print(f"  skip trait tests for {s}: {a}→{b} ends after the analysis date {as_of}")
+            continue
         d = df[(df.set_id == s)].pivot(index="card_id", columns="price_date", values="price")
         info = df[df.set_id == s].drop_duplicates("card_id").set_index("card_id")
         x = pd.DataFrame({"lr": np.log(d[b] / d[a]), "p0": d[a], "rarity": info.rarity, "dex_id": info.dex_id}).dropna()
@@ -114,10 +122,12 @@ def main():
     ax.text(4.0, 2.05, "Dotted: Prismatic restocks —\nlistings reported Apr 1 2025 (E07);\nETB listing date May 10 2025 (E07b)",
             fontsize=9.5, color=UP, va="top")
     pe, me_ = summ["sv08.5"], summ["me01"]
+    me_a = A[A.set_id == "me01"].set_index("price_date")
+    me_trough_month = me_a.months_since_release[me_a.set_value_index.idxmin()]
     ax.text(30.5, 1.32, f"Prismatic: peak month {pe['peak_month']:.1f} (+{pe['peak_vs_first_pct']*100:.0f}%),\n"
             f"  then {pe['drawdown_from_peak_to_trough_pct']*100:.0f}% peak→trough;\n"
             f"  {pe['chase_share_peaking_within_3m']*100:.0f}% of chase cards peaked by month 3\n"
-            f"Mega Evolution: peak at first price,\n  then {me_['drawdown_from_peak_to_trough_pct']*100:.0f}% by month 14\n"
+            f"Mega Evolution: peak at first price,\n  then {me_['drawdown_from_peak_to_trough_pct']*100:.0f}% by month {me_trough_month:.0f}\n"
             f"151: peak month {summ['sv03.5']['peak_month']:.0f} (×{1+summ['sv03.5']['peak_vs_first_pct']:.1f}), then {summ['sv03.5']['drawdown_from_peak_to_trough_pct']*100:.0f}%",
             fontsize=9.8, va="top", color=INK, bbox=dict(facecolor="white", edgecolor=GRID, boxstyle="round,pad=0.5"))
     ax.axhline(1, color=INK, lw=0.8)

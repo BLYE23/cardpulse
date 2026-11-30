@@ -25,6 +25,10 @@ def main():
     src = OUT / "event_study_results.csv"
     if not src.exists():
         sys.exit(f"{src} not found: run analysis/insight_08_news_events/event_study.py first")
+    made_with = json.loads((OUT / "analysis_date.json").read_text())["as_of"] if (OUT / "analysis_date.json").exists() else None
+    if made_with != analysis_date():
+        sys.exit(f"{src.name} was made with analysis date {made_with}, not {analysis_date()}: "
+                 "rerun event_study.py with the same --as-of first")
     E = pd.read_csv(src)
     M = E[(E.spec.str.startswith("main")) & (E.n_treated >= 3)].copy()
     M = M.sort_values(["event_date", "group_test"]).reset_index(drop=True)

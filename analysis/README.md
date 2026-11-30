@@ -37,13 +37,59 @@ pip install -r analysis/requirements.txt
 From the repository root:
 
 ```bash
-python analysis/run_all.py                  # all three insights (≈ 5–10 min, mostly the bootstraps)
-python analysis/run_all.py --insight 02     # one insight: 02, 08 or 09 (repeatable)
-python analysis/check_results.py            # compare the outputs with the presentation's numbers
+python analysis/run_all.py                          # all three insights (about 2 min, mostly the bootstraps)
+python analysis/run_all.py --insight 02             # one insight: 02, 08 or 09 (repeatable)
+python analysis/run_all.py --as-of 2026-11-29       # fix the analysis date
+python analysis/check_results.py                    # check the outputs (see below)
 ```
 
-Each script also runs on its own, for example `python analysis/insight_09_set_lifecycles/set_lifecycle.py`.
-For Insight 08, run `event_study.py` before `eeveelution_and_charts.py`.
+Each script also runs on its own and takes the same `--as-of`, for example
+`python analysis/insight_09_set_lifecycles/set_lifecycle.py --as-of 2026-11-29`.
+For Insight 08, run `event_study.py` before `eeveelution_and_charts.py`, with the same analysis date.
+
+### Analysis date
+
+Every run uses one **analysis date**: the snapshot the analyses treat as "today".
+
+* **Default:** the latest TCGplayer (US) price date of the cards' main printings in the database. This matches
+  the website's `v_as_of`, restricted to the printings the analyses use. It moves forward with every daily
+  pipeline run.
+* **Fixed:** `--as-of YYYY-MM-DD` (or `CARDPULSE_AS_OF=YYYY-MM-DD`). `run_all.py` passes one date to every insight.
+* **Prices after the analysis date are ignored** everywhere. Insights 02 and 02E use each card's latest price on or
+  before it. Insights 08 and 09 use the monthly grid (the 8th of each month before it) plus the analysis date
+  as the latest point. Daily prices in between are not used, and a date that is both is used once.
+* **Missing or partial dates stop the run with a message.** This applies to a date with no prices, or one that
+  prices fewer than half of the cards (for example a partly loaded day). The message names the nearest
+  available dates. No other date is substituted.
+
+Each output folder gets `analysis_date.json`, recording the date the outputs were made with.
+
+### Checking the results
+
+`check_results.py` runs two groups of checks:
+
+| Group | When | What it checks |
+|---|---|---|
+| General | always | All insights used the same analysis date; no window or point after it; Insights 08 and 09 end on the analysis date and use only the monthly grid plus that date; values are finite and in range |
+| Presentation | analysis date = **2026‑11‑29** (or `--mode presentation`) | The 35 headline numbers shown in the final presentation |
+
+With `--mode auto` (the default), the presentation checks run only when the outputs were made with
+2026‑11‑29. `--mode general` skips them, and `--mode presentation` requires them.
+
+### Reproducing the presentation exactly
+
+The presentation used the database of **2026‑11‑29** (details below). To reproduce its numbers, run
+`python analysis/run_all.py --as-of 2026-11-29` and then `python analysis/check_results.py` on that database, or on
+any later database that still holds the same prices up to that date.
+
+* **Why a later database usually still works:** later prices are ignored, and the monthly prices come from the
+  tcgcsv archive, which does not change.
+* **The exception is the 2026‑11‑29 daily snapshot.** It exists only in the folder
+  `data/snapshots/2026-11-29/` from that day's pipeline run. The one-time daily backfill stops at 2026‑11‑28.
+* **A database built from scratch on a later day has no 2026‑11‑29 prices.** `--as-of 2026-11-29` then stops
+  with a message rather than using another date. Without `--as-of`, the analyses use that database's latest
+  date; the numbers are close to the presentation's but not identical. Exact reproduction needs the original
+  database or its `data/snapshots/2026-11-29/` folder.
 
 ## Outputs (`analysis/output/`)
 
@@ -83,7 +129,7 @@ Each chart is saved as PNG and SVG.
 * **Eeveelution path:** cumulative matched relative return of the 39 Eeveelution cards in older sets, month by month.
 
 ### Insight 09 · Set lifecycles
-* **Cohort:** a fixed cohort per set (cards priced at every monthly snapshot) for Prismatic Evolutions, Mega Evolution and 151.
+* **Cohort:** a fixed cohort per set (cards priced at every monthly snapshot and on the analysis date) for Prismatic Evolutions, Mega Evolution and 151. "Latest" below means the analysis date.
 * **Set value index:** summed price ÷ the summed price at the set's first observed snapshot, plotted against months since release.
 * **Measures:** peak month; peak→trough and peak→latest drawdowns; first→latest change.
 * **Chase vs bulk:**
@@ -98,7 +144,9 @@ Each chart is saved as PNG and SVG.
 | Database | `data/cardpulse.db`, as of **2026‑11‑29** (pipeline run `run_all-20261129T184147Z`; MD5 `ed678086cab6b77e45cba4fd3b29d003`) |
 | Coverage | 914 cards, 403 Pokémon, 5 sets, 54,340 price observations, 2024‑02‑08 → 2026‑11‑29 (monthly snapshots on the 8th; daily from 2026‑11‑20) |
 
-On this snapshot `check_results.py` passes every check. On a newer snapshot the numbers will move, because new prices change the "latest" values and add placebo months; the methods are unchanged.
+On this database, `run_all.py` (whose default analysis date there is 2026‑11‑29) reproduces the presentation's
+output files exactly, and `check_results.py` passes every check. On a newer analysis date the numbers will move,
+because the latest prices change and new months add placebo windows; the methods are unchanged.
 
 ## Limitations
 * **Monthly resolution:** each event is located only within a month, so short‑lived reactions can be missed. These are exploratory event studies with about 33 placebo windows, so the smallest attainable p is about 0.03.
