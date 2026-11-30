@@ -1,5 +1,5 @@
 """Collect raw data: TCGdex cards (5 sets) + PokeAPI species + tcgcsv monthly price history
-(+ one fixed week of tcgcsv daily archives).
+(+ a fixed range of tcgcsv daily archives).
 
 Usage (from the repo root):  python pipeline/collect.py
 Writes to data/ (git-ignored). API responses are cached in data/_cache, so reruns resume.
@@ -125,9 +125,9 @@ while d <= today:
     d = (d.replace(day=1) + datetime.timedelta(days=32)).replace(day=8)
 json.dump(hist, open(f"{OUT}/history.json", "w"))
 
-# 4) tcgcsv daily archives for one fixed week: a one-time backfill so the 7-day change works
+# 4) tcgcsv daily archives for a fixed range of days: a one-time backfill so the 7-day change works
 #    before daily snapshots have built up (issue #12). Daily snapshots continue from there.
-DAILY_BACKFILL = (datetime.date(2026, 11, 20), datetime.date(2026, 11, 27))
+DAILY_BACKFILL = (datetime.date(2026, 11, 20), datetime.date(2026, 11, 28))
 daily = {}  # same shape as history.json
 d = DAILY_BACKFILL[0]
 while d <= DAILY_BACKFILL[1]:

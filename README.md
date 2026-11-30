@@ -304,7 +304,7 @@ Views (recomputed on every load, relative to the latest price date `as_of_date`)
 
 `price_observations.source` says where each price came from: `tcgcsv_archive` (monthly
 archive since 2024-02-08), `tcgcsv_archive_daily` (one-time daily backfill, 2026-11-20 to
-2026-11-27), `tcgcsv_daily` (daily snapshots) and `tcgdex` (TCGdex card responses).
+2026-11-28), `tcgcsv_daily` (daily snapshots) and `tcgdex` (TCGdex card responses).
 When two sources have a price for the same card, printing, market and date, the daily
 snapshot wins over the archives, and the archives win over TCGdex.
 
