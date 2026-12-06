@@ -6,10 +6,10 @@ CardPulse answers the questions players ask before they buy, sell or trade a car
 _What is my card worth? Is it going up or down? Is it cheaper in the US or in Europe?
 Which version of my favorite Pokémon can I afford?_
 
-It combines three free public APIs: card data, US and European market prices, and
-Pokémon species data. The result is a single website with price history going back to February 2024.
+It combines four free public APIs: card data, US and European market prices, Pokémon
+species data, and euro-to-dollar exchange rates. The result is a single website with price history going back to February 2024.
 
-> Status: working prototype. It covers 5 sets (913 cards, 403 Pokémon) as a proof of
+> Status: working prototype. It covers 5 sets (914 cards, 403 Pokémon) as a proof of
 > concept. See [Roadmap](#roadmap) for what comes next.
 
 ---
@@ -19,6 +19,7 @@ Pokémon species data. The result is a single website with price history going b
 - [Who it is for](#who-it-is-for)
 - [Features and the player needs they solve](#features-and-the-player-needs-they-solve)
 - [Quick start](#quick-start)
+- [Insight analyses](#insight-analyses)
 - [Data sources](#data-sources)
 - [How the data fits together](#how-the-data-fits-together)
 - [Project structure](#project-structure)
@@ -310,6 +311,14 @@ that day then skips its snapshot. Trigger manual runs after 20:00 UTC when possi
 
 ---
 
+## Insight analyses
+
+The three insights in our final presentation (price fundamentals, news events, set
+lifecycles) are reproducible from [`analysis/`](analysis/README.md). The scripts only read
+`data/cardpulse.db`; see that folder's README for requirements and how to run them.
+
+---
+
 ## Data sources
 
 All sources are free and need no API key.
@@ -370,7 +379,9 @@ cardpulse/
 ├── scripts/publish_site.py # publishes site/ to GitHub Pages (gh-pages branch)
 ├── web/
 │   └── template.html       # the website: layout, styles and all front-end logic (ECharts)
-├── site/                   # built website: index.html and img/ (card images)
+├── analysis/               # reproducible code for the presentation insights (see analysis/README.md)
+├── site/                   # built website output; the committed copy is the first prototype,
+│                           # run the pipeline to rebuild it or see the public site
 ├── data/                   # raw API data, snapshots, database and caches (git-ignored)
 ├── docs/specs/         # development specs: shared contracts (00) and one spec per module
 ├── .github/            # pull request and issue templates
